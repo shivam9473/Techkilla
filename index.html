@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechKilla | AI Automation Agency</title>
+<meta name="description" content="TechKilla is an AI automation agency. AI, automation, custom software and interactive technology built around the way your business works.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{--bg:#0B0C0E;--bg2:#101216;--card:#14161A;--line:#1E2127;--line2:#333944;--fg:#ECEEF1;--mut:#9AA1AC;--soft:#B4BAC4;--acc:#7FB2FF;--acc2:#A3C8FF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 'Inter',system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk','Inter',system-ui,sans-serif;font-weight:600;letter-spacing:-.02em;text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left))}
+.eyebrow{font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.muted{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:6px;font:500 15px 'Inter',sans-serif;border:1px solid transparent;cursor:pointer}
+.btn-fill{background:var(--acc);color:var(--bg)}.btn-fill:hover{background:var(--acc2)}
+.btn-line{border-color:var(--line2);color:var(--fg);background:none}.btn-line:hover{border-color:var(--acc);color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+.card{background:var(--card);border:1px solid #262A31;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:8px;flex:1 1 240px;min-width:0}
+a.card:hover{border-color:var(--acc)}
+.card p{font-size:15px;color:var(--mut)}
+section{border-top:1px solid var(--line)}
+.alt{background:var(--bg2)}
+.sec{padding-block:96px;display:flex;flex-direction:column;gap:40px}
+.head{display:flex;flex-direction:column;gap:16px;max-width:760px}
+.head h2{font-size:clamp(32px,4.5vw,52px);line-height:1.08}
+.head p{color:var(--soft);font-size:17px}
+/* header */
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,12,14,.92);backdrop-filter:blur(8px);z-index:10}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo b{display:block;font:600 20px 'Space Grotesk',sans-serif;line-height:1.15}
+.logo small{display:block;font-size:11px;color:var(--mut);letter-spacing:.04em}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:14px;color:var(--mut)}
+nav a:hover{color:var(--fg)}
+/* hero */
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-block:88px 48px}
+.hero>div{flex:1 1 420px;min-width:0}
+.hero h1{font-size:clamp(40px,6vw,72px);line-height:1.04}
+.pill{border:1px solid var(--line2);border-radius:999px;padding:4px 14px;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.step{border-top:2px solid var(--line2);padding-top:16px;display:flex;flex-direction:column;gap:10px;flex:1 1 190px;min-width:0}
+.step.on{border-color:var(--acc)}
+.step big{font:600 48px/1 'Space Grotesk',sans-serif}
+.step.on big{color:var(--acc)}
+.step p{font-size:15px;color:var(--mut)}
+/* form */
+form{display:flex;flex-wrap:wrap;gap:20px;flex:1 1 480px;min-width:0}
+.field{display:flex;flex-direction:column;gap:8px;flex:1 1 260px;min-width:0}
+.field.full{flex-basis:100%}
+label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line2);border-radius:6px;color:var(--fg);font:400 15px 'Inter',sans-serif;padding:0 14px;min-height:48px;width:100%}
+textarea{padding:12px 14px;min-height:110px;resize:vertical}
+#msg{font-size:14px;color:var(--acc)}
+footer .cols{display:flex;flex-wrap:wrap;gap:40px;justify-content:space-between;padding-block:56px 32px}
+footer .links{display:flex;flex-direction:column;gap:8px;font-size:15px}
+footer .links .eyebrow{color:var(--mut);margin-bottom:4px}
+footer .legal{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-bottom:40px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap bar">
+<a class="logo" href="#top" aria-label="TechKilla home">
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="7" stroke="#7FB2FF" stroke-width="2"/><path d="M9 10h14M16 10v13" stroke="#7FB2FF" stroke-width="2.5" stroke-linecap="round"/></svg>
+<span><b>TechKilla</b><small>Automating Tech Infrastructure</small></span>
+</a>
+<nav aria-label="Main"><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#method">Method</a><a href="#about">About</a><a href="#insights">Insights</a><a href="#careers">Career</a><a href="#contact">Contact</a></nav>
+<a class="btn btn-fill" href="#contact">Let's Talk</a>
+</div>
+</header>
+
+<main id="top">
+
+<div class="wrap hero">
+<div style="display:flex;flex-direction:column;gap:24px">
+<div class="eyebrow">Building what's next</div>
+<h1>Simple systems for complicated businesses.</h1>
+<p style="max-width:560px;font-size:18px;color:var(--soft)">TechKilla is an AI automation agency. We bring together AI, automation, custom software and interactive technology, and shape it around how your team actually works.</p>
+<div class="row" style="gap:12px;padding-top:8px"><a class="btn btn-fill" href="#contact">Start a Conversation</a><a class="btn btn-line" href="#work">See What We Build</a></div>
+</div>
+<div>
+<svg viewBox="0 0 440 360" role="img" aria-label="Connected nodes around a central TechKilla core" style="width:100%;height:auto;display:block">
+<g stroke="#2E343D" stroke-width="1.5"><line x1="220" y1="180" x2="70" y2="60"/><line x1="220" y1="180" x2="370" y2="70"/><line x1="220" y1="180" x2="60" y2="290"/><line x1="220" y1="180" x2="380" y2="290"/><line x1="70" y1="60" x2="370" y2="70"/><line x1="60" y1="290" x2="380" y2="290"/></g>
+<circle cx="220" cy="180" r="62" fill="#14161A" stroke="#7FB2FF" stroke-width="2"/>
+<text x="220" y="176" text-anchor="middle" fill="#ECEEF1" font-family="Space Grotesk,Inter,sans-serif" font-weight="600" font-size="17">TechKilla</text>
+<text x="220" y="196" text-anchor="middle" fill="#9AA1AC" font-family="Inter,sans-serif" font-size="12">AI engine</text>
+<g font-family="Inter,sans-serif" font-size="12" fill="#ECEEF1" text-anchor="middle">
+<rect x="20" y="40" width="100" height="40" rx="8" fill="#14161A" stroke="#333944"/><text x="70" y="65">AI agents</text>
+<rect x="320" y="50" width="100" height="40" rx="8" fill="#14161A" stroke="#333944"/><text x="370" y="75">Workflows</text>
+<rect x="10" y="270" width="100" height="40" rx="8" fill="#14161A" stroke="#333944"/><text x="60" y="295">Software</text>
+<rect x="330" y="270" width="100" height="40" rx="8" fill="#14161A" stroke="#333944"/><text x="380" y="295">Interactive</text>
+</g></svg>
+</div>
+</div>
+<div class="wrap row" style="padding-bottom:88px">
+<div class="card"><div class="eyebrow">01</div><h3>AI-Powered Automation</h3><p>Reach the same outcomes with far fewer manual steps.</p></div>
+<div class="card"><div class="eyebrow">02</div><h3>Custom Software</h3><p>Code written for your goals, not adapted from someone else's.</p></div>
+<div class="card"><div class="eyebrow">03</div><h3>Interactive Technology</h3><p>Modern, playful experiences that keep users engaged.</p></div>
+<div class="card"><div class="eyebrow">04</div><h3>Real Business Impact</h3><p>Results you can measure, from first idea to production.</p></div>
+</div>
+
+<section class="alt">
+<div class="wrap hero" style="padding-block:88px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="eyebrow">Everything pulls at once</div>
+<h2 style="font-size:clamp(32px,4.5vw,52px);line-height:1.08">Growth creates complexity.</h2>
+<p style="max-width:540px;color:var(--soft);font-size:17px">As a business grows, tools, processes and demands on your attention multiply. It gets harder to stay aligned, move quickly and finish what you started.</p>
+<a href="#approach" style="color:var(--acc);font-weight:500">See how TechKilla brings it back together</a>
+</div>
+<div class="row" style="gap:12px">
+<div class="card" style="padding:20px"><h3 style="font-size:18px">More data</h3><p>Spread across systems that don't talk.</p></div>
+<div class="card" style="padding:20px"><h3 style="font-size:18px">More tools</h3><p>Each one with its own logins and rules.</p></div>
+<div class="card" style="padding:20px"><h3 style="font-size:18px">More people</h3><p>Handing work over, again and again.</p></div>
+<div class="card" style="padding:20px"><h3 style="font-size:18px">More waiting</h3><p>Approvals that stall the next step.</p></div>
+</div>
+</div>
+</section>
+
+<section id="approach">
+<div class="wrap sec">
+<div class="head">
+<div class="eyebrow">The TechKilla approach</div>
+<h2>That's where TechKilla comes in.</h2>
+<p style="font:500 22px/1.3 'Space Grotesk',sans-serif;color:var(--fg)">We don't start with technology. We start with the problem.</p>
+<p>We learn how the work really happens, find where complexity slows you down, and build systems that make the next step easier.</p>
+</div>
+<div class="eyebrow muted">Delivery lifecycle</div>
+<div class="row">
+<div class="card"><div class="eyebrow">Step 1</div><h3>Problem</h3><p>Break down the friction and bottlenecks that cost you time.</p></div>
+<div class="card"><div class="eyebrow">Step 2</div><h3>Understand</h3><p>Map the manual workflows, data and day-to-day operations.</p></div>
+<div class="card"><div class="eyebrow">Step 3</div><h3>Design</h3><p>Shape clean, intuitive logic before any code is written.</p></div>
+<div class="card"><div class="eyebrow">Step 4</div><h3>Build</h3><p>Ship production-ready, well-connected systems.</p></div>
+<div class="card"><div class="eyebrow">Step 5</div><h3>Grow</h3><p>Keep improving as your business scales.</p></div>
+</div>
+</div>
+</section>
+
+<section id="method" class="alt">
+<div class="wrap sec">
+<div class="head">
+<div class="eyebrow">TechKilla method</div>
+<h2>We build with TechKilla.</h2>
+<p>Scope. Knit. Implement. Launch. Accelerate. One team, one sequence, from the first conversation to the tenth release.</p>
+</div>
+<div class="row">
+<div class="step on"><big>S</big><h3>Scope</h3><p>Map the problem, the people and the data before touching code.</p></div>
+<div class="step"><big>K</big><h3>Knit</h3><p>Connect your tools so information flows without retyping.</p></div>
+<div class="step"><big>I</big><h3>Implement</h3><p>Build the agents, automations and software in small, testable pieces.</p></div>
+<div class="step"><big>L</big><h3>Launch</h3><p>Roll out with your team, with training and monitoring in place.</p></div>
+<div class="step"><big>A</big><h3>Accelerate</h3><p>Measure results and keep tuning as you grow.</p></div>
+</div>
+</div>
+</section>
+
+<section id="capabilities">
+<div class="wrap sec">
+<div class="head">
+<div class="eyebrow">Capabilities</div>
+<h2>We build what the problem needs.</h2>
+<p>Two worlds, one team. One removes friction from how your business runs. The other builds experiences people want to come back to.</p>
+</div>
+<div class="row" style="gap:24px">
+<div class="card" style="flex-basis:440px;padding:36px;gap:20px">
+<div class="eyebrow">World 01 · Systems</div><h3 style="font-size:30px">AI &amp; Automation</h3>
+<p style="font-size:16px;color:var(--soft)">Make the business work smarter. Remove manual bottlenecks, map how decisions get made, and run dependable pipelines that fix themselves.</p>
+<ul class="pills"><li class="pill">AI Agents</li><li class="pill">Workflow Automation</li><li class="pill">AI Assistants</li><li class="pill">Document Automation</li><li class="pill">Back-office Automation</li><li class="pill">Integrations</li><li class="pill">Custom Software</li><li class="pill">Web Applications</li><li class="pill">Mobile Applications</li></ul>
+<a href="#contact" style="color:var(--acc);font-weight:500">See what we build</a>
+</div>
+<div class="card" style="flex-basis:440px;padding:36px;gap:20px">
+<div class="eyebrow">World 02 · Experiences</div><h3 style="font-size:30px">Gaming &amp; Interactive</h3>
+<p style="font-size:16px;color:var(--soft)">Make technology more engaging. We build digital worlds, turn important behaviors into games, and publish interactive software people enjoy using.</p>
+<ul class="pills"><li class="pill">Game Development</li><li class="pill">Game Publishing</li><li class="pill">Gamification</li><li class="pill">Interactive Experiences</li><li class="pill">Gaming Platforms</li><li class="pill">Engagement Mechanics</li><li class="pill">Interactive Digital Products</li></ul>
+<a href="#contact" style="color:var(--acc);font-weight:500">See what we build</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="work" class="alt">
+<div class="wrap sec">
+<div class="head">
+<div class="eyebrow">Growth studio</div>
+<h2>Technology built around the way your business works.</h2>
+<p>TechKilla builds AI-powered systems, automation, software and interactive technology that simplify operations, improve experiences and help businesses grow.</p>
+<div class="row" style="gap:12px;padding-top:8px"><a class="btn btn-fill" href="#contact">Start a Conversation</a><a class="btn btn-line" href="#work">View Our Work</a></div>
+</div>
+<div class="card" style="padding:32px;flex-direction:row;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 100%"><div class="eyebrow">Case study</div></div>
+<div style="flex:1 1 220px;min-width:0"><div class="eyebrow muted">Before</div><p style="margin-top:8px;font-size:18px;color:var(--fg)">[Describe the client's starting problem]</p></div>
+<div style="flex:1 1 220px;min-width:0"><div class="eyebrow muted">TechKilla work</div><p style="margin-top:8px;font-size:18px;color:var(--fg)">[Describe what you built]</p></div>
+<div style="flex:1 1 220px;min-width:0"><div class="eyebrow muted">After</div><p style="margin-top:8px;font-size:18px;color:var(--fg)">[Describe the measurable result]</p></div>
+</div>
+<div class="eyebrow muted">Products we've built</div>
+<div class="row">
+<a href="#contact" class="card"><div class="eyebrow">[Category]</div><h3 style="font-size:22px">[Product name 1]</h3><p>[One line on what it does]</p></a>
+<a href="#contact" class="card"><div class="eyebrow">[Category]</div><h3 style="font-size:22px">[Product name 2]</h3><p>[One line on what it does]</p></a>
+<a href="#contact" class="card"><div class="eyebrow">[Category]</div><h3 style="font-size:22px">[Product name 3]</h3><p>[One line on what it does]</p></a>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap sec">
+<div class="head"><div class="eyebrow">Who we work with</div><h2>What are you trying to solve?</h2></div>
+<div class="row">
+<a href="#capabilities" class="card" style="flex-basis:260px;padding:28px;gap:10px"><div class="eyebrow">The problem</div><h3 style="font-size:22px">Too much manual work</h3><p>Repetitive tasks quietly eat your team's week. We find them, remove what shouldn't exist, and automate the rest.</p><span style="font-size:14px;color:var(--acc)">AI &amp; Automation</span></a>
+<a href="#capabilities" class="card" style="flex-basis:260px;padding:28px;gap:10px"><div class="eyebrow">The problem</div><h3 style="font-size:22px">Systems don't communicate</h3><p>Data lives in separate tools and gets copied by hand. We connect them so it moves on its own.</p><span style="font-size:14px;color:var(--acc)">Integrations</span></a>
+<a href="#capabilities" class="card" style="flex-basis:260px;padding:28px;gap:10px"><div class="eyebrow">The problem</div><h3 style="font-size:22px">Need to build a product</h3><p>You have the idea and need a team that can take it to production.</p><span style="font-size:14px;color:var(--acc)">Product Engineering</span></a>
+<a href="#capabilities" class="card" style="flex-basis:260px;padding:28px;gap:10px"><div class="eyebrow">The problem</div><h3 style="font-size:22px">Product needs more engagement</h3><p>People sign up and drift away. We add game mechanics that bring them back.</p><span style="font-size:14px;color:var(--acc)">Gaming &amp; Interactive</span></a>
+</div>
+<a href="#contact" class="card" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:28px;gap:12px">
+<div><div class="eyebrow">Not sure?</div><h3 style="font-size:22px;margin-top:6px">Not sure where to start</h3><p style="margin-top:4px">Tell us what's slowing you down. We'll map the first step together.</p></div>
+<span class="btn btn-fill">Talk to TechKilla</span></a>
+</div>
+</section>
+
+<section id="insights" class="alt">
+<div class="wrap" style="padding-block:88px;max-width:948px;display:flex;flex-direction:column;gap:24px">
+<div class="eyebrow">Testimonial</div>
+<blockquote style="margin:0;font:500 clamp(24px,3.2vw,36px)/1.25 'Space Grotesk',sans-serif">[Add a real client quote here about how TechKilla understood their process and what changed afterward.]</blockquote>
+<div><div style="font-weight:500">[Client name]</div><div class="muted" style="font-size:12px;letter-spacing:.1em;text-transform:uppercase">[Role, Company]</div></div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap" style="padding-block:96px;display:flex;flex-wrap:wrap;gap:56px">
+<div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:20px">
+<div class="eyebrow">Contact</div>
+<h2 style="font-size:clamp(32px,4.5vw,52px);line-height:1.08">Have a problem worth solving?</h2>
+<p style="color:var(--soft);font-size:17px">Tell us what's slowing you down, what you're trying to build, or where you see an opportunity.</p>
+<div class="eyebrow muted" style="padding-top:12px">What happens next</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:14px"><span class="eyebrow">01</span><span>We read your note</span></div>
+<div style="display:flex;gap:14px"><span class="eyebrow">02</span><span>We reply with questions or a call</span></div>
+<div style="display:flex;gap:14px"><span class="eyebrow">03</span><span>We map the first step together</span></div>
+</div>
+</div>
+<!-- FORM: replace the action URL with your form service (Formspree, Getform, Web3Forms, your own API) -->
+<form id="contact-form" class="card" style="flex-basis:480px;padding:32px;flex-direction:row" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<div class="field"><label for="f-name">Name</label><input id="f-name" name="name" type="text" required placeholder="Your name"></div>
+<div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" required placeholder="you@company.com"></div>
+<div class="field full"><label for="f-company">Company</label><input id="f-company" name="company" type="text" placeholder="Company name"></div>
+<div class="field"><label for="f-stage">Project stage *</label><select id="f-stage" name="stage" required><option value="">Select stage</option><option>Exploring an idea</option><option>Improving an existing system</option><option>Ready to build</option></select></div>
+<div class="field"><label for="f-problem">What are you trying to solve? *</label><select id="f-problem" name="problem" required><option value="">Select the closest problem</option><option>Too much manual work</option><option>Systems don't communicate</option><option>Need to build a product</option><option>Product needs more engagement</option></select></div>
+<div class="field full"><label for="f-more">Additional information</label><textarea id="f-more" name="details" placeholder="Anything else we should know"></textarea></div>
+<div class="field full" style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<button class="btn btn-fill" type="submit" style="width:auto">Send Inquiry</button>
+<span class="muted" style="font-size:12px;letter-spacing:.08em;text-transform:uppercase">We only use this to reply to you</span>
+</div>
+<p id="msg" role="status" class="field full"></p>
+</form>
+</div>
+</section>
+
+<section id="careers" class="alt">
+<div class="wrap" style="padding-block:88px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<div class="eyebrow">Start here</div>
+<h2 style="font-size:clamp(32px,4.5vw,56px);line-height:1.08">Let's build what comes next.</h2>
+<p style="max-width:620px;color:var(--soft);font-size:17px">Two worlds, one team. One removes friction from how you work. The other builds experiences people remember.</p>
+<div class="row" style="gap:12px;padding-top:8px"><a class="btn btn-fill" href="#contact">Book a Conversation</a><a class="btn btn-line" href="#work">View Our Work</a></div>
+</div>
+</section>
+
+</main>
+
+<footer style="border-top:1px solid var(--line)">
+<div class="wrap cols">
+<div style="flex:1 1 280px;max-width:360px;display:flex;flex-direction:column;gap:14px">
+<div style="font:600 22px 'Space Grotesk',sans-serif">TechKilla</div>
+<div class="muted" style="font-size:13px;letter-spacing:.04em">Automating Tech Infrastructure</div>
+<p class="muted" style="font-size:15px">We build AI-powered systems, automation, software and interactive technology that make businesses simpler to run and easier to grow.</p>
+</div>
+<div class="row" style="gap:40px">
+<div class="links"><div class="eyebrow">Company</div><a href="#work">Work</a><a href="#capabilities">Capabilities</a><a href="#method">Method</a><a href="#about">About</a></div>
+<div class="links"><div class="eyebrow">Resources</div><a href="#insights">Insights</a><a href="#careers">Careers</a><a href="#contact">Contact</a></div>
+<div class="links"><div class="eyebrow">Capabilities</div><a href="#capabilities">AI &amp; Automation</a><a href="#capabilities">Gaming &amp; Interactive</a></div>
+</div>
+</div>
+<div class="wrap legal"><span>© 2026 TechKilla. All rights reserved.</span><span style="display:flex;gap:20px"><a href="#top">Privacy</a><a href="#top">Terms</a></span></div>
+</footer>
+
+<script>
+// Sends the form to the action URL via fetch. Set a real endpoint in the form's action attribute first.
+(function(){
+  var f=document.getElementById('contact-form'),m=document.getElementById('msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.action.indexOf('YOUR_FORM_ID')>-1){m.textContent='Form endpoint not set yet. Add your form service URL in index.html.';return;}
+    m.textContent='Sending...';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
+      .then(function(r){if(!r.ok)throw 0;f.reset();m.textContent='Thanks. We will reply soon.';})
+      .catch(function(){m.textContent='Could not send. Please try again.';});
+  });
+})();
+</script>
+</body>
+</html>
