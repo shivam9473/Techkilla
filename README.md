@@ -1,5 +1,10 @@
 # TechKilla - AI Automation Agency
 
+[![CI Pipeline](https://github.com/shivam9473/Techkilla/actions/workflows/ci.yml/badge.svg)](https://github.com/shivam9473/Techkilla/actions/workflows/ci.yml)
+[![CD Release](https://github.com/shivam9473/Techkilla/actions/workflows/cd.yml/badge.svg)](https://github.com/shivam9473/Techkilla/actions/workflows/cd.yml)
+[![Node.js 22](https://img.shields.io/badge/Node.js-22%20LTS-green.svg)](https://nodejs.org/)
+[![License](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
+
 Simple systems for complicated businesses. TechKilla unites AI, automation, custom software, and interactive experiences, engineered around how teams operate.
 
 ---
@@ -91,6 +96,26 @@ chmod +x deploy.sh
 ```bash
 docker compose up -d --build
 ```
+
+---
+
+## 🔄 CI/CD Pipelines
+
+The repository includes enterprise-grade GitHub Actions workflows:
+
+1. **Continuous Integration (`.github/workflows/ci.yml`)**:
+   - Triggers on every `push` and `pull_request` to `main` / `master`.
+   - **Automated Verification**:
+     - Code integrity & syntax validation (`node --check`).
+     - Dependency audit (`npm audit`).
+     - Comprehensive unit and integration test suite (`npm test`).
+   - **Container Validation**:
+     - Validates `docker compose config`.
+     - Builds Docker container to verify reproducible production artifacts.
+
+2. **Continuous Deployment (`.github/workflows/cd.yml`)**:
+   - Triggers on merge to `main` or release tag.
+   - Builds multi-platform container images and publishes them to **GitHub Container Registry (GHCR)** at `ghcr.io/shivam9473/techkilla:latest`.
 
 ---
 

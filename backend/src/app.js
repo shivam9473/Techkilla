@@ -71,13 +71,19 @@ app.use('/api/v1/automation', automationRoutes);
 app.use('/api/v1/newsletter', newsletterRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
-// Serve Frontend Static Files (index.html, styles, etc.)
-const frontendDir = path.resolve(__dirname, '../../');
-app.use(express.static(frontendDir));
+// Serve Landing Page safely (preventing source code or DB file exposure)
+const rootDir = path.resolve(__dirname, '../../');
+app.get(['/', '/index.html'], (req, res) => {
+  res.sendFile(path.join(rootDir, 'index.html'));
+});
 
-// Fallback for root route
-app.get('/', (req, res) => {
-  res.sendFile(path.join(frontendDir, 'index.html'));
+// Explicitly protect backend files, sensitive configs, and data directories
+app.use(['/backend', '/data', '/tests', '/node_modules', '/package.json', '/package-lock.json'], (req, res) => {
+  res.status(403).json({
+    success: false,
+    error: 'Access forbidden.',
+    code: 'FORBIDDEN',
+  });
 });
 
 // 404 & Error Handling
