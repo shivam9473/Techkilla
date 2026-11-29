@@ -1,0 +1,87 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const path = require('node:path');
+const config = require('./config');
+const requestLogger = require('./middleware/requestLogger');
+const { apiLimiter } = require('./middleware/rateLimiter');
+const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
+
+// Route imports
+const healthRoutes = require('./routes/health.routes');
+const inquiryRoutes = require('./routes/inquiry.routes');
+const consultationRoutes = require('./routes/consultation.routes');
+const automationRoutes = require('./routes/automation.routes');
+const newsletterRoutes = require('./routes/newsletter.routes');
+const adminRoutes = require('./routes/admin.routes');
+
+const app = express();
+
+// Security Headers
+app.use(
+  helmet({
+    contentSecurityPolicy: false, // Allows flexible static asset loading for landing page
+    crossOriginEmbedderPolicy: false,
+  })
+);
+
+// CORS
+app.use(
+  cors({
+    origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(','),
+    credentials: true,
+    methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Api-Key', 'X-Request-Id'],
+  })
+);
+
+// Request parsing
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+
+// Request Tracing & Structured Logging
+app.use(requestLogger);
+
+// Global Rate Limiting for API routes
+app.use('/api', apiLimiter);
+
+// API Documentation / Info index
+app.get('/api', (req, res) => {
+  res.json({
+    name: 'TechKilla AI Automation Agency Backend API',
+    version: '1.0.0',
+    documentation: '/api/v1/health',
+    endpoints: {
+      health: 'GET /api/v1/health',
+      inquiries: 'POST /api/v1/inquiries',
+      aiConsultantScope: 'POST /api/v1/consultation/scope',
+      automationSimulate: 'POST /api/v1/automation/simulate',
+      newsletter: 'POST /api/v1/newsletter/subscribe',
+      adminLogin: 'POST /api/v1/admin/login',
+      adminStats: 'GET /api/v1/admin/stats',
+    },
+  });
+});
+
+// Mount Routes
+app.use('/api/v1/health', healthRoutes);
+app.use('/api/v1/inquiries', inquiryRoutes);
+app.use('/api/v1/consultation', consultationRoutes);
+app.use('/api/v1/automation', automationRoutes);
+app.use('/api/v1/newsletter', newsletterRoutes);
+app.use('/api/v1/admin', adminRoutes);
+
+// Serve Frontend Static Files (index.html, styles, etc.)
+const frontendDir = path.resolve(__dirname, '../../');
+app.use(express.static(frontendDir));
+
+// Fallback for root route
+app.get('/', (req, res) => {
+  res.sendFile(path.join(frontendDir, 'index.html'));
+});
+
+// 404 & Error Handling
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+module.exports = app;
