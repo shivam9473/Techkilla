@@ -1,11 +1,11 @@
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');
-const { db } = require('../db/database');
+const db = require('../db/database');
 const { simulateDocumentTriage, generateSmartAutoReply } = require('../services/workflowAutomationService');
 
 const router = express.Router();
 
-// GET /api/v1/automation/templates (List of available AI Agent workflows)
+// GET /api/v1/automation/templates
 router.get('/templates', (req, res) => {
   res.json({
     success: true,
@@ -42,8 +42,8 @@ router.get('/templates', (req, res) => {
   });
 });
 
-// POST /api/v1/automation/simulate (Test run an AI agent simulation)
-router.post('/simulate', (req, res, next) => {
+// POST /api/v1/automation/simulate
+router.post('/simulate', async (req, res, next) => {
   const start = Date.now();
   try {
     const { workflowType = 'document_triage', payload = {} } = req.body;
@@ -62,14 +62,11 @@ router.post('/simulate', (req, res, next) => {
 
     const duration = Date.now() - start;
 
-    // Audit the execution in DB
-    const auditStmt = db.prepare(`
+    await db.run(`
       INSERT INTO workflow_audits (
         id, workflow_name, status, input_data, output_data, execution_time_ms, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    auditStmt.run(
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7)
+    `, [
       uuidv4(),
       workflowType,
       'SUCCESS',
@@ -77,7 +74,7 @@ router.post('/simulate', (req, res, next) => {
       JSON.stringify(result),
       duration,
       new Date().toISOString()
-    );
+    ]);
 
     return res.json({
       success: true,

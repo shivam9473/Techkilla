@@ -1,48 +1,82 @@
 ﻿# ==============================================================================
-# TechKilla AI Automation Agency - Deployment Script (PowerShell)
+# TechKilla AI - Production System Deployment Engine (PowerShell)
 # ==============================================================================
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "         TECHKILLA AI - PRODUCTION DEPLOYMENT & STARTUP           " -ForegroundColor Cyan
+Write-Host "         TECHKILLA AI - ENTERPRISE PRODUCTION DEPLOYMENT          " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Definition
-
-# 1. Check or Generate .env
 $envPath = Join-Path $scriptRoot ".env"
-$envExamplePath = Join-Path $scriptRoot ".env.example"
 
+# 1. Generate Secure Production .env if missing
 if (-not (Test-Path $envPath)) {
-    if (Test-Path $envExamplePath) {
-        Write-Host "==> Generating fresh .env from template..." -ForegroundColor Yellow
-        Copy-Item $envExamplePath $envPath
-        Write-Host "✓ .env created successfully." -ForegroundColor Green
+    Write-Host "==> Generating fresh production .env configuration with secure credentials..." -ForegroundColor Yellow
+    $jwtSecret = [System.Guid]::NewGuid().ToString("N") + [System.Guid]::NewGuid().ToString("N")
+    $adminApiKey = [System.Guid]::NewGuid().ToString("N")
+    $postgresPass = [System.Guid]::NewGuid().ToString("N").Substring(0, 16)
+    $adminPass = [System.Guid]::NewGuid().ToString("N").Substring(0, 12)
+
+    @"
+NODE_ENV=production
+PORT=5000
+APP_NAME="TechKilla AI Automation Engine"
+APP_VERSION=1.0.0
+
+# ── Security Credentials ──
+JWT_SECRET=$jwtSecret
+JWT_EXPIRES_IN=24h
+ADMIN_API_KEY=$adminApiKey
+ADMIN_EMAIL=admin@techkilla.com
+ADMIN_INITIAL_PASSWORD=$adminPass
+
+# ── PostgreSQL Database ──
+POSTGRES_DB=techkilla_prod
+POSTGRES_USER=techkilla
+POSTGRES_PASSWORD=$postgresPass
+DATABASE_URL=postgresql://techkilla:${postgresPass}@postgres:5432/techkilla_prod
+
+# ── Redis Cache ──
+REDIS_URL=redis://redis:6379/0
+
+# ── CORS Domain ──
+CORS_ORIGIN=https://techkilla.com
+
+# ── Rate Limiting ──
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX=100
+INQUIRY_RATE_LIMIT_MAX=10
+
+# ── Notifications ──
+NOTIFICATION_EMAIL=contact@techkilla.com
+"@ | Out-File -FilePath $envPath -Encoding utf8
+
+    Write-Host "✓ Secure .env generated with cryptographic tokens." -ForegroundColor Green
+    Write-Host "  Admin Email:    admin@techkilla.com" -ForegroundColor Cyan
+    Write-Host "  Admin Password: $adminPass" -ForegroundColor Cyan
+    Write-Host "  Admin API Key:  $adminApiKey" -ForegroundColor Cyan
+}
+
+# 2. Check Deployment Mode (Docker vs Native Node)
+if (Get-Command docker -ErrorAction SilentlyContinue) {
+    Write-Host "`n==> Docker detected! Starting production stack (Nginx + Backend + Postgres + Redis)..." -ForegroundColor Yellow
+    docker compose -f docker-compose.prod.yml up -d --build
+    Write-Host "✓ TechKilla Production Stack running with Nginx reverse proxy!" -ForegroundColor Green
+    Write-Host "  Public Gateway: http://localhost:80" -ForegroundColor Cyan
+    Write-Host "  Health Status:  http://localhost:80/api/v1/health" -ForegroundColor Cyan
+} else {
+    Write-Host "`n==> Docker not in PATH. Falling back to local Node.js runtime..." -ForegroundColor Yellow
+    $backendDir = Join-Path $scriptRoot "backend"
+    Set-Location $backendDir
+
+    if (-not (Test-Path "node_modules")) {
+        Write-Host "==> Installing dependencies..." -ForegroundColor Yellow
+        npm install
     }
+
+    Write-Host "==> Running automated verification test suite..." -ForegroundColor Yellow
+    npm test
+
+    Write-Host "`n🚀 Starting TechKilla Backend on http://localhost:5000..." -ForegroundColor Green
+    npm start
 }
-
-# 2. Check Node.js
-if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
-    Write-Host "Error: Node.js is not installed or not in PATH." -ForegroundColor Red
-    Exit 1
-}
-
-Write-Host "==> Node.js version: $(node -v)" -ForegroundColor Green
-
-# 3. Install backend dependencies
-$backendDir = Join-Path $scriptRoot "backend"
-Set-Location $backendDir
-
-if (-not (Test-Path "node_modules")) {
-    Write-Host "==> Installing backend dependencies..." -ForegroundColor Yellow
-    npm install
-}
-
-# 4. Run automated tests
-Write-Host "==> Running automated test verification..." -ForegroundColor Yellow
-npm test
-
-# 5. Start TechKilla Server
-Write-Host "`n🚀 Starting TechKilla Backend Engine on http://localhost:5000..." -ForegroundColor Green
-Write-Host "Press Ctrl+C to stop.`n" -ForegroundColor Gray
-
-npm start

@@ -15,7 +15,7 @@ let server;
 let baseUrl;
 
 before(async () => {
-  initDb();
+  await initDb();
   await new Promise((resolve) => {
     server = app.listen(5055, () => {
       baseUrl = 'http://127.0.0.1:5055';
@@ -35,7 +35,7 @@ describe('TechKilla Backend API Test Suite', () => {
     const data = await res.json();
     assert.equal(data.success, true);
     assert.equal(data.service, 'TechKilla AI Automation Engine');
-    assert.equal(data.database.status, 'connected');
+    assert.ok(data.database.status === 'healthy' || data.database.status === 'connected');
   });
 
   test('2. POST /api/v1/inquiries should validate and store new client inquiry', async () => {

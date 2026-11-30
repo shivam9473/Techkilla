@@ -1,20 +1,44 @@
-FROM node:22-alpine
+# ==============================================================================
+# TechKilla Backend - Production Multi-Stage Dockerfile
+# ==============================================================================
 
+# Stage 1: Build & Dependencies
+FROM node:22-alpine AS dependencies
 WORKDIR /app
 
-# Copy package definitions
+# Install security updates
+RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
+
 COPY package*.json ./
+RUN npm ci --omit=dev
 
-# Install dependencies
-RUN npm install --omit=dev
+# Stage 2: Minimal Production Runtime
+FROM node:22-alpine AS runner
+WORKDIR /app
 
-# Copy source files
-COPY . .
-
-# Expose backend port
-EXPOSE 5000
+# Add dumb-init for proper signal handling (PID 1)
+RUN apk add --no-cache dumb-init
 
 ENV NODE_ENV=production
 ENV PORT=5000
 
+# Copy production dependencies from Stage 1
+COPY --from=dependencies /app/node_modules ./node_modules
+COPY package*.json ./
+COPY src/ ./src/
+COPY data/ ./data/
+
+# Set ownership to unprivileged node user
+RUN chown -R node:node /app
+
+# Switch to non-root user
+USER node
+
+EXPOSE 5000
+
+# Health check
+HEALTHCHECK --interval=20s --timeout=5s --retries=3 \
+  CMD node -e "fetch('http://localhost:5000/api/v1/health/liveness').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"
+
+ENTRYPOINT ["/usr/bin/dumb-init", "--"]
 CMD ["node", "src/server.js"]

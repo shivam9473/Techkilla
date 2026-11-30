@@ -1,6 +1,6 @@
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');
-const { db } = require('../db/database');
+const db = require('../db/database');
 const { generateProjectScope } = require('../services/aiConsultantService');
 const { notifyNewConsultation } = require('../services/notificationService');
 
@@ -29,14 +29,11 @@ router.post('/scope', async (req, res, next) => {
     const consultationId = uuidv4();
     const now = new Date().toISOString();
 
-    // Store in DB
-    const insertStmt = db.prepare(`
+    await db.run(`
       INSERT INTO consultation_requests (
         id, client_name, email, company_name, domain, pain_points, budget, plan_json, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    insertStmt.run(
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+    `, [
       consultationId,
       scopeResult.clientName || '',
       scopeResult.email || '',
@@ -46,7 +43,7 @@ router.post('/scope', async (req, res, next) => {
       budget || 'flexible',
       JSON.stringify(scopeResult),
       now
-    );
+    ]);
 
     notifyNewConsultation(scopeResult).catch(err => {
       console.error('[Consultation] Notification error:', err.message);
@@ -63,9 +60,9 @@ router.post('/scope', async (req, res, next) => {
 });
 
 // GET /api/v1/consultation/:id
-router.get('/:id', (req, res, next) => {
+router.get('/:id', async (req, res, next) => {
   try {
-    const record = db.prepare('SELECT * FROM consultation_requests WHERE id = ?').get(req.params.id);
+    const record = await db.get('SELECT * FROM consultation_requests WHERE id = $1', [req.params.id]);
     if (!record) {
       return res.status(404).json({ success: false, error: 'Consultation request not found.' });
     }

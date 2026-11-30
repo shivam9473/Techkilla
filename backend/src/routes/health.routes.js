@@ -1,34 +1,30 @@
 const express = require('express');
-const { db } = require('../db/database');
+const { healthCheck } = require('../db/database');
 const config = require('../config');
 
 const router = express.Router();
 
-router.get('/', (req, res) => {
-  let dbStatus = 'connected';
-  try {
-    const test = db.prepare('SELECT 1 as alive').get();
-    if (!test || test.alive !== 1) {
-      dbStatus = 'degraded';
-    }
-  } catch (err) {
-    dbStatus = `error: ${err.message}`;
-  }
+let requestCount = 0;
+router.use((req, res, next) => {
+  requestCount++;
+  next();
+});
 
+// Comprehensive Health status
+router.get('/', async (req, res) => {
+  const dbHealth = await healthCheck();
   const memory = process.memoryUsage();
+  const isHealthy = dbHealth.status === 'healthy';
 
-  res.json({
-    success: true,
-    service: 'TechKilla AI Automation Engine',
-    version: '1.0.0',
+  res.status(isHealthy ? 200 : 503).json({
+    success: isHealthy,
+    status: isHealthy ? 'UP' : 'DOWN',
+    service: config.appName,
+    version: config.appVersion,
     environment: config.nodeEnv,
     uptimeSeconds: Math.floor(process.uptime()),
     timestamp: new Date().toISOString(),
-    database: {
-      status: dbStatus,
-      type: 'SQLite (Native Node 22 Engine)',
-      path: config.dbPath,
-    },
+    database: dbHealth,
     system: {
       nodeVersion: process.version,
       platform: process.platform,
@@ -39,6 +35,20 @@ router.get('/', (req, res) => {
       },
     },
   });
+});
+
+// Kubernetes / Docker Liveness Probe
+router.get('/liveness', (req, res) => {
+  res.status(200).json({ status: 'alive' });
+});
+
+// Kubernetes / Docker Readiness Probe
+router.get('/readiness', async (req, res) => {
+  const dbHealth = await healthCheck();
+  if (dbHealth.status === 'healthy') {
+    return res.status(200).json({ status: 'ready', database: 'connected' });
+  }
+  return res.status(503).json({ status: 'not_ready', database: 'disconnected' });
 });
 
 module.exports = router;

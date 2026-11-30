@@ -17,21 +17,56 @@ TechKilla operates across two unified worlds:
 
 ---
 
+---
+
+## 🏛️ Production System Design Architecture
+
+```
+                                  [ Internet / Clients ]
+                                             │
+                                             ▼
+                        ┌─────────────────────────────────────────┐
+                        │       Nginx 1.27 Reverse Proxy          │
+                        │  - SSL / TLS Termination (Port 80/443)  │
+                        │  - Rate Limiting Zones (30r/s API)      │
+                        │  - Gzip / Brotli Compression (L6)       │
+                        │  - Security Headers (HSTS, CSP, XFO)    │
+                        │  - Static Asset Micro-caching           │
+                        └────────────────────┬────────────────────┘
+                                             │ Internal Network (techkilla-internal)
+                                             ▼
+                        ┌─────────────────────────────────────────┐
+                        │     TechKilla Node.js Application       │
+                        │  - Express.js (PID 1 dumb-init, non-root)│
+                        │  - Zero Hardcoded Invariant Validation  │
+                        │  - Lead Scoring & SKILA AI Engine       │
+                        │  - Liveness & Readiness Probes          │
+                        └─────────────┬───────────────────────────┘
+                                      │
+                 ┌────────────────────┴────────────────────┐
+                 ▼                                         ▼
+  ┌─────────────────────────────┐           ┌─────────────────────────────┐
+  │     PostgreSQL 16 Engine    │           │    Redis 7 Memory Store     │
+  │  - Primary ACID Storage     │           │  - Distributed Rate Limits  │
+  │  - High-concurrency Pooling │           │  - Response Micro-caching   │
+  │  - Connection Healthchecks  │           │  - Eviction Policy: LRU     │
+  └─────────────────────────────┘           └─────────────────────────────┘
+```
+
+---
+
 ## 🛠️ Architecture & Tech Stack
 
-### Frontend
-- **HTML5 & Modern CSS**: Zero heavy frameworks, fluid clamp typography, dark mode, accessible semantic layout.
-- **Client Script**: Async fetch submission directly integrated with the backend `/api/v1/inquiries` endpoint.
+### 1. Reverse Proxy & Gateway (Nginx)
+- **High-throughput load balancing & reverse proxy** routing `/api/` to application backends.
+- **Edge rate limiting** via `limit_req_zone` preventing application-level DDoS and crawler abuse.
+- **Buffer overflow protection** and tuned client connection boundaries.
 
-### Backend (Node.js 22 Enterprise Architecture)
-- **Runtime**: Node.js 22 (`node:sqlite` built-in native zero-dependency persistent database).
-- **Web Framework**: Express.js with modular REST routing and clean service-oriented architecture.
-- **Security**: Helmet security headers, CORS origin management, express-rate-limit protection, and JWT + API-key role-based access.
-- **Services**:
-  - `aiConsultantService`: Implements the 5-phase **S-K-I-L-A** methodology (Scope, Knit, Implement, Launch, Accelerate). Built-in deterministic heuristics engine with optional OpenAI/Gemini LLM integration.
-  - `leadScoringService`: Automatically analyzes client urgency, problem domain, and project stage into actionable priority scores (0-100).
-  - `workflowAutomationService`: Live simulation engine for document triage, sentiment analysis, and smart auto-reply drafting.
-  - `notificationService`: Asynchronous webhook and email alerts for inbound leads.
+### 2. Application Layer (Node.js 22 LTS)
+- **Dual-Driver Persistence**: Seamlessly uses **PostgreSQL 16** in production with connection pooling (`pg.Pool`), and falls back to native **SQLite** (`node:sqlite`) for local development and CI pipelines with zero configuration.
+- **Zero-Hardcoding Security Invariant Engine**: Enforces strict environment validation in production mode (rejects default development secrets, placeholder API keys, or weak passwords).
+- **Multi-stage Dockerfile**: Alpine-based minimal image running as unprivileged `node` user with `dumb-init` for proper Linux signal forwarding.
+- **Observability**: Standardized structured JSON request tracing (`X-Request-Id`), `/api/v1/health/liveness`, `/api/v1/health/readiness`, and metrics probes.
 
 ---
 
@@ -78,7 +113,20 @@ The application will be live at:
 - **Health Check**: `http://localhost:5000/api/v1/health`
 - **API Documentation**: `http://localhost:5000/api`
 
-### Option 2: One-Click Startup Script
+### Option 2: Production Multi-Container Stack (Nginx + Postgres + Redis + App)
+
+```bash
+# Start complete enterprise stack with Nginx reverse proxy
+docker compose -f docker-compose.prod.yml up -d --build
+```
+
+The services will initialize:
+- **Public Entrypoint (Nginx)**: `http://localhost:80/`
+- **Protected Backend API**: `http://localhost:80/api/v1/health`
+- **PostgreSQL Database**: Isolated internal network (Port 5432)
+- **Redis Cache**: Isolated internal network (Port 6379)
+
+### Option 3: One-Click Startup Script (Auto-generates cryptographically secure secrets)
 
 **On Windows (PowerShell):**
 ```powershell
