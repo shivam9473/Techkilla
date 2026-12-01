@@ -158,4 +158,22 @@ describe('TechKilla Backend API Test Suite', () => {
     const data = await res.json();
     assert.equal(data.success, true);
   });
+
+  test('7. GET / should serve clean landing page without draft brackets or offline dev prompts', async () => {
+    const res = await fetch(`${baseUrl}/`);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('TechKilla'));
+    assert.equal(html.includes('[Describe'), false);
+    assert.equal(html.includes('[Product name'), false);
+    assert.equal(html.includes('[Client name]'), false);
+    assert.equal(html.includes('[Role, Company]'), false);
+    assert.equal(html.includes('YOUR_FORM_ID'), false);
+    assert.equal(html.includes('npm start'), false);
+  });
+
+  test('8. GET /backend/src/config/index.js should return 403 Forbidden', async () => {
+    const res = await fetch(`${baseUrl}/backend/src/config/index.js`);
+    assert.equal(res.status, 403);
+  });
 });

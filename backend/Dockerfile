@@ -9,7 +9,7 @@ WORKDIR /app
 # Install security updates
 RUN apk update && apk upgrade && rm -rf /var/cache/apk/*
 
-COPY package*.json ./
+COPY backend/package*.json ./
 RUN npm ci --omit=dev
 
 # Stage 2: Minimal Production Runtime
@@ -22,11 +22,12 @@ RUN apk add --no-cache dumb-init
 ENV NODE_ENV=production
 ENV PORT=5000
 
-# Copy production dependencies from Stage 1
+# Copy production dependencies, backend source, and landing page
 COPY --from=dependencies /app/node_modules ./node_modules
-COPY package*.json ./
-COPY src/ ./src/
-COPY data/ ./data/
+COPY backend/package*.json ./
+COPY backend/src/ ./src/
+COPY backend/data/ ./data/
+COPY index.html ./public/index.html
 
 # Set ownership to unprivileged node user
 RUN chown -R node:node /app

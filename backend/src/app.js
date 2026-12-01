@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
+const fs = require('node:fs');
 const path = require('node:path');
 const config = require('./config');
 const requestLogger = require('./middleware/requestLogger');
@@ -71,10 +72,15 @@ app.use('/api/v1/automation', automationRoutes);
 app.use('/api/v1/newsletter', newsletterRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
-// Serve Landing Page safely (preventing source code or DB file exposure)
-const rootDir = path.resolve(__dirname, '../../');
+// Serve Landing Page safely (works both locally from repo root and inside Docker container)
+const indexCandidates = [
+  path.resolve(__dirname, '../public/index.html'),
+  path.resolve(__dirname, '../../index.html'),
+];
+const landingPagePath = indexCandidates.find((p) => fs.existsSync(p)) || indexCandidates[1];
+
 app.get(['/', '/index.html'], (req, res) => {
-  res.sendFile(path.join(rootDir, 'index.html'));
+  res.sendFile(landingPagePath);
 });
 
 // Explicitly protect backend files, sensitive configs, and data directories

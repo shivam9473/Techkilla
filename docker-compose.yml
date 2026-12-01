@@ -1,8 +1,8 @@
 services:
   techkilla-backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: techkilla-backend
     ports:
       - "5000:5000"

@@ -32,8 +32,8 @@ services:
   # ── 3. TechKilla Node.js Application Backend ──
   techkilla-backend:
     build:
-      context: ./backend
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: backend/Dockerfile
     container_name: techkilla-backend
     restart: always
     environment:
