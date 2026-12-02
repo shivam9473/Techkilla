@@ -4,36 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TechKilla | AI Automation &amp; Interactive Systems Agency</title>
-<meta name="description" content="TechKilla builds AI automation, custom software, system integrations, and interactive products shaped around how your business operates.">
-<meta name="theme-color" content="#0B0C0E">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%230B0C0E' stroke='%237FB2FF' stroke-width='2'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%237FB2FF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="TechKilla builds autonomous AI workflows, custom software, system integrations, and interactive experiences shaped around how your business works.">
+<meta name="theme-color" content="#07090F">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%2307090F' stroke='%237FB2FF' stroke-width='2'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%237FB2FF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
 :root {
   color-scheme: dark;
-  --bg: #0B0C0E;
-  --bg-alt: #101216;
-  --surface: #14171D;
-  --surface-elevated: #191D25;
-  --line: #21252E;
-  --line-strong: #555F70;
-  --fg: #F1F3F6;
-  --soft: #C2C8D2;
-  --mut: #9BA3B0;
+  --bg: #07090F;
+  --bg-2: #0C101B;
+  --panel: #111625;
+  --panel-2: #171E33;
+  --line: #232C44;
+  --line-strong: #596787;
+  --fg: #F4F6FB;
+  --soft: #C6CEE0;
+  --mut: #9AA5BD;
   --acc: #7FB2FF;
-  --acc-hover: #A3C8FF;
-  --acc-tint: rgba(127, 178, 255, 0.12);
+  --acc-bright: #A8CAFF;
+  --acc-deep: #4A7DFF;
+  --acc-tint: rgba(127, 178, 255, 0.14);
   --teal: #5EEAD4;
-  --teal-tint: rgba(94, 234, 212, 0.1);
-  --ok: #79D98E;
+  --teal-tint: rgba(94, 234, 212, 0.12);
+  --violet: #A78BFA;
+  --violet-tint: rgba(167, 139, 250, 0.14);
+  --ok: #6EE7B7;
+  --warn: #FBBF24;
   --err: #FF8E8E;
   --err-bg: rgba(255, 110, 110, 0.1);
   --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1rem;
-  --space-sec: clamp(3.5rem, 2.2rem + 4.5vw, 6rem);
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --space-sec: clamp(3.5rem, 2.2rem + 4.5vw, 6.25rem);
   --gutter: clamp(1rem, 0.75rem + 2vw, 2rem);
 }
 
@@ -43,7 +47,13 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  scroll-padding-top: 5.25rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
@@ -55,6 +65,7 @@ body {
   line-height: 1.6;
   text-align: start;
   overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -64,9 +75,9 @@ a {
 
 h1, h2, h3, h4 {
   font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
   text-wrap: balance;
   margin: 0;
 }
@@ -81,14 +92,18 @@ ul, ol {
   padding: 0;
 }
 
+code, pre, .mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
 img, svg {
   display: block;
   max-inline-size: 100%;
 }
 
-/* Focus & Accessibility Utilities */
+/* Focus & Accessibility */
 :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--acc);
+  outline: 2px solid var(--teal);
   outline-offset: 3px;
 }
 
@@ -112,8 +127,26 @@ img, svg {
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-sm);
   background: var(--acc);
-  color: var(--bg);
-  font-weight: 600;
+  color: #06080D;
+  font-weight: 700;
+}
+
+/* Ambient Backgrounds & Textures */
+.glow-top {
+  background:
+    radial-gradient(64rem 30rem at 50% -6rem, rgba(74, 125, 255, 0.28), transparent 70%),
+    radial-gradient(32rem 18rem at 82% 8rem, rgba(94, 234, 212, 0.12), transparent 70%),
+    radial-gradient(28rem 16rem at 15% 12rem, rgba(167, 139, 250, 0.14), transparent 70%);
+}
+
+.glow-bottom {
+  background:
+    radial-gradient(52rem 24rem at 50% 100%, rgba(74, 125, 255, 0.22), transparent 70%);
+}
+
+.dots {
+  background-image: radial-gradient(rgba(154, 165, 189, 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 /* Layout Containers */
@@ -129,7 +162,7 @@ img, svg {
 }
 
 .section-alt {
-  background: var(--bg-alt);
+  background: var(--bg-2);
 }
 
 .section-inner {
@@ -142,11 +175,17 @@ img, svg {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
-  max-inline-size: 44rem;
+  max-inline-size: 46rem;
+}
+
+.section-head.centered {
+  margin-inline: auto;
+  text-align: center;
+  align-items: center;
 }
 
 .section-head h2 {
-  font-size: clamp(1.75rem, 1.25rem + 2.2vw, 3rem);
+  font-size: clamp(1.85rem, 1.25rem + 2.4vw, 3.1rem);
 }
 
 .section-head p {
@@ -156,6 +195,9 @@ img, svg {
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.14em;
@@ -174,24 +216,26 @@ img, svg {
   justify-content: center;
   gap: 0.5rem;
   min-block-size: 3rem;
-  padding: 0.625rem 1.375rem;
-  border-radius: var(--radius-sm);
+  padding: 0.625rem 1.5rem;
+  border-radius: 999px;
   font-family: inherit;
   font-weight: 600;
   font-size: 0.9375rem;
   line-height: 1.25;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .btn-fill {
   background: var(--acc);
-  color: #080A0D;
+  color: #06080D;
+  box-shadow: 0 0 32px -8px rgba(127, 178, 255, 0.55);
 }
 
 .btn-fill:hover:not(:disabled) {
-  background: var(--acc-hover);
+  background: var(--acc-bright);
+  box-shadow: 0 0 38px -6px rgba(127, 178, 255, 0.75);
 }
 
 .btn-fill:disabled {
@@ -202,18 +246,18 @@ img, svg {
 .btn-line {
   border-color: var(--line-strong);
   color: var(--fg);
-  background: transparent;
+  background: rgba(17, 22, 37, 0.6);
 }
 
 .btn-line:hover {
-  border-color: var(--acc);
-  color: var(--acc);
-  background: var(--acc-tint);
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-tint);
 }
 
 .btn-sm {
   min-block-size: 2.75rem;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 1.125rem;
   font-size: 0.875rem;
 }
 
@@ -229,14 +273,14 @@ img, svg {
   }
 }
 
-/* ── Header & Responsive Navigation (Navbar Guide Pattern) ── */
+/* ── Header & Responsive Navigation (Navbar Guide) ── */
 .site-header {
   position: sticky;
   inset-block-start: 0;
-  z-index: 50;
+  z-index: 60;
   border-block-end: 1px solid var(--line);
-  background: rgba(11, 12, 14, 0.92);
-  backdrop-filter: blur(10px);
+  background: rgba(7, 9, 15, 0.88);
+  backdrop-filter: blur(14px);
 }
 
 .header-inner {
@@ -269,9 +313,9 @@ img, svg {
 .logo-text b {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .logo-text small {
@@ -301,7 +345,7 @@ img, svg {
 
 .header-cta {
   min-block-size: 2.75rem;
-  padding: 0.5rem 0.9375rem;
+  padding: 0.5rem 1.125rem;
   font-size: 0.875rem;
 }
 
@@ -330,9 +374,9 @@ img, svg {
   min-block-size: 2.75rem;
   min-inline-size: 2.75rem;
   padding: 0.5rem 0.875rem;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--panel);
   color: var(--fg);
   font-family: inherit;
   font-weight: 500;
@@ -344,7 +388,6 @@ img, svg {
   border-color: var(--acc);
 }
 
-/* Collapsed Mobile Popover Menu */
 .site-menu {
   list-style: none;
   position: fixed;
@@ -361,13 +404,13 @@ img, svg {
   overflow: auto;
   border-radius: var(--radius-md);
   border: 1px solid var(--line-strong);
-  background: var(--surface-elevated);
+  background: var(--panel-2);
   color: var(--fg);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 .site-menu::backdrop {
-  background: rgba(5, 6, 8, 0.55);
+  background: rgba(5, 6, 12, 0.6);
 }
 
 .site-menu a {
@@ -395,16 +438,10 @@ img, svg {
 .mobile-menu-cta a {
   justify-content: center;
   background: var(--acc);
-  color: #080A0D;
-  font-weight: 600;
+  color: #06080D;
+  font-weight: 700;
 }
 
-.mobile-menu-cta a:hover {
-  background: var(--acc-hover);
-  color: #080A0D;
-}
-
-/* Fallback rule when browser lacks native :popover-open before polyfill */
 @supports not selector(:popover-open) {
   [popover]:not(.\:popover-open) {
     display: none;
@@ -415,7 +452,6 @@ img, svg {
   display: block;
 }
 
-/* Wide Inline Layout (toggled dynamically via ResizeObserver) */
 .site-header.is-wide .menu-button,
 .site-header.is-wide .mobile-menu-cta {
   display: none;
@@ -473,165 +509,436 @@ img, svg {
 
 /* ── Hero Section ── */
 .hero-section {
-  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  padding-block: clamp(3rem, 2rem + 4.5vw, 5.25rem) clamp(3rem, 2rem + 3vw, 4.5rem);
+  overflow: clip;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(2rem, 1.2rem + 3vw, 4rem);
+.hero-center {
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 1.375rem;
 }
 
-@media (max-width: 56rem) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1fr);
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(17, 22, 37, 0.78);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--soft);
+  transition: border-color 0.16s ease;
+}
+
+.hero-badge:hover {
+  border-color: var(--acc);
+}
+
+.pulse-dot {
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse-dot {
+    animation: softPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes softPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.82); }
   }
 }
 
-.hero-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 1.375rem;
-  min-inline-size: 0;
+.hero-center h1 {
+  font-size: clamp(2.35rem, 1.35rem + 4vw, 4.5rem);
+  line-height: 1.04;
 }
 
-.hero-copy h1 {
-  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.35rem);
-  line-height: 1.05;
+.gradient-text {
+  background: linear-gradient(110deg, var(--fg) 15%, var(--acc-bright) 60%, var(--teal) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (forced-colors: active) {
+  .gradient-text {
+    background: none;
+    color: CanvasText;
+  }
 }
 
 .hero-lead {
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.2rem);
+  font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.225rem);
   color: var(--soft);
-  max-inline-size: 52ch;
+  max-inline-size: 54ch;
 }
 
-.bullet-list {
+.hero-chips {
+  display: flex;
+  flex-wrap: wrap;
+  flex-wrap: balance;
+  justify-content: center;
+  gap: 0.5rem;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  max-inline-size: 56ch;
 }
 
-.bullet-list li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
-  font-size: 0.95rem;
+.hero-chips li {
+  border: 1px solid var(--line);
+  background: rgba(17, 22, 37, 0.6);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--soft);
 }
 
-.bullet-list li svg {
-  flex: none;
-  margin-block-start: 0.2rem;
-  color: var(--acc);
-}
-
-.bullet-list strong {
-  color: var(--fg);
-  font-weight: 600;
-}
-
-/* Hero Visual Architecture Panel */
-.hero-visual {
-  background: linear-gradient(160deg, rgba(25, 29, 37, 0.95), rgba(16, 18, 22, 0.98));
-  border: 1px solid #2A303B;
+/* Interactive Hero Console Card */
+.hero-console {
+  margin-block-start: clamp(2.25rem, 1.6rem + 2.5vw, 3.5rem);
+  max-inline-size: 62rem;
+  margin-inline: auto;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(1.125rem, 0.9rem + 1vw, 1.625rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.125rem;
-  min-inline-size: 0;
+  box-shadow: 0 36px 100px -30px rgba(74, 125, 255, 0.42);
+  overflow: hidden;
 }
 
-.visual-top {
+@media (prefers-reduced-motion: no-preference) {
+  .hero-console {
+    animation: riseIn 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.console-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 0.75rem;
-  padding-block-end: 0.75rem;
+  gap: 0.75rem;
+  padding: 0.875rem 1.25rem;
   border-block-end: 1px solid var(--line);
-  font-size: 0.8125rem;
+  background: rgba(7, 9, 15, 0.5);
 }
 
-.status-badge {
+.window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.window-dots i {
+  display: block;
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+}
+
+.console-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--mut);
+}
+
+.status-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.25rem 0.625rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: rgba(121, 217, 142, 0.12);
-  color: var(--ok);
+  background: var(--teal-tint);
+  color: var(--teal);
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
 }
 
-.status-dot {
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.visual-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-  padding-block-start: 0.875rem;
-  border-block-start: 1px solid var(--line);
-}
-
-.metric-item {
+/* Tablist Pattern (Tabs Guide Compliant) */
+.tablist {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.25rem;
+  border-block-end: 1px solid var(--line);
+  padding-inline: 1rem;
+  background: rgba(12, 16, 27, 0.65);
 }
 
-.metric-item strong {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+.tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 3rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: 0;
+  color: var(--mut);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.tab-btn:hover {
   color: var(--fg);
 }
 
-.metric-item span {
-  font-size: 0.75rem;
-  color: var(--mut);
-  line-height: 1.3;
+.tab-btn[aria-selected="true"] {
+  color: var(--acc-bright);
 }
 
-/* Hairline Value Strip (Breaks away from boxed cards below Hero) */
-.pillar-strip {
+.tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--acc);
+}
+
+.tab-panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1.5rem 2rem;
-  margin-block-start: clamp(2.5rem, 1.8rem + 2.5vw, 4rem);
-  padding-block-start: 2rem;
-  border-block-start: 1px solid var(--line);
 }
 
-.pillar-item {
+.tab-panels > [role="tabpanel"] {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  z-index: 1;
+}
+
+.tab-panels > [role="tabpanel"][hidden] {
+  pointer-events: none;
+  visibility: hidden;
+  z-index: 0;
+}
+
+.tab-panel-inner {
+  padding: clamp(1.125rem, 1rem + 1vw, 1.75rem);
+}
+
+.console-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media (max-width: 48rem) {
+  .console-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.terminal-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.125rem;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.75rem;
   min-inline-size: 0;
 }
 
-.pillar-head {
+.terminal-code {
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--soft);
+}
+
+.t-cmd { color: var(--acc); }
+.t-ok { color: var(--ok); }
+.t-warn { color: var(--warn); }
+
+.metric-panel {
+  background: rgba(7, 9, 15, 0.65);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.125rem;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+
+.big-stat {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  line-height: 1;
+  color: var(--fg);
+}
+
+.progress-track {
+  block-size: 0.5rem;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+  margin-block-start: 0.625rem;
+}
+
+.progress-fill {
+  block-size: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--acc-deep), var(--teal));
+}
+
+.mini-checks {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--soft);
+}
+
+/* ── Tech Stack Marquee with Accessible Pause Control ── */
+.marquee-band {
+  border-block: 1px solid var(--line);
+  background: var(--bg-2);
+  padding-block: 1.5rem;
+}
+
+.marquee-header {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1rem;
+}
+
+.pause-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  color: var(--soft);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pause-btn:hover {
+  border-color: var(--acc);
+  color: var(--fg);
+}
+
+.marquee-viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: techMarquee 32s linear infinite;
+  }
+  .marquee-viewport.is-paused .marquee-track,
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes techMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+.marquee-item {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--mut);
+  white-space: nowrap;
+}
+
+/* ── Card System with Pointer Spotlight Hover ── */
+.card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(23, 30, 51, 0.85), rgba(17, 22, 37, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-inline-size: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: rgba(127, 178, 255, 0.55);
+}
+
+@media (hover: hover) {
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, 50%), rgba(127, 178, 255, 0.11), transparent 45%);
+    transition: opacity 0.25s ease;
+  }
+  .card:hover::before {
+    opacity: 1;
+  }
+  a.card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.card h3 {
+  font-size: 1.2rem;
+}
+
+.card p {
+  font-size: 0.9375rem;
+  color: var(--mut);
 }
 
 .icon-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 2.25rem;
-  block-size: 2.25rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
   border-radius: var(--radius-sm);
   background: var(--acc-tint);
   color: var(--acc);
@@ -643,71 +950,9 @@ img, svg {
   color: var(--teal);
 }
 
-.pillar-item h3 {
-  font-size: 1.0625rem;
-}
-
-.pillar-item p {
-  font-size: 0.925rem;
-  color: var(--mut);
-}
-
-/* ── Shared Grids & Consistent Cards with Subgrid Alignment ── */
-.split-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: clamp(2rem, 1.5rem + 3vw, 4rem);
-  align-items: start;
-}
-
-@media (max-width: 54rem) {
-  .split-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
-}
-
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
-  gap: 1.25rem;
-}
-
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
-  gap: 1.125rem;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid #282D37;
-  border-radius: var(--radius-md);
-  padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  min-inline-size: 0;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-a.card:hover {
-  border-color: var(--acc);
-  background: var(--surface-elevated);
-}
-
-.card h3 {
-  font-size: 1.2rem;
-}
-
-.card p {
-  font-size: 0.9375rem;
-  color: var(--mut);
+.icon-chip.violet {
+  background: var(--violet-tint);
+  color: var(--violet);
 }
 
 .card-link {
@@ -721,134 +966,172 @@ a.card:hover {
   color: var(--acc);
 }
 
-/* Solution Row Cards (Distinct horizontal layout for Who We Work With) */
-.solutions-grid {
+.grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.25rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: 1.25rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
 }
 
-.solution-card {
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 1rem;
+/* ── Live AI Playground (#playground) ── */
+.playground-shell {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 28px 80px -30px rgba(0, 0, 0, 0.7);
 }
 
-.solution-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-inline-size: 0;
-  flex: 1;
-}
-
-/* ── Approach Timeline (Clean list instead of card stack) ── */
-.approach-list {
-  list-style: none;
+.pg-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr));
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 1.5rem;
-  border-block: 1px solid var(--line);
-  padding-block: 1.75rem;
+  align-items: start;
 }
 
-.approach-item {
+@media (max-width: 54rem) {
+  .pg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.preset-row {
   display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  min-inline-size: 0;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
-.approach-num {
-  font-family: 'Space Grotesk', sans-serif;
+.chip-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.375rem;
+  padding: 0.35rem 0.875rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(7, 9, 15, 0.7);
+  color: var(--soft);
+  font: inherit;
   font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--acc);
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
 
-.approach-item h3 {
-  font-size: 1.0625rem;
+.chip-btn:hover,
+.chip-btn.is-active {
+  border-color: var(--acc);
+  background: var(--acc-tint);
+  color: var(--fg);
 }
 
-.approach-item p {
-  font-size: 0.875rem;
-  color: var(--mut);
-}
-
-/* ── SKILA Methodology Track ── */
-.skila-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
-  gap: 1.5rem;
-}
-
-.skila-step {
-  border-block-start: 2px solid var(--line-strong);
-  padding-block-start: 1.25rem;
+.pg-output {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 1rem;
   min-inline-size: 0;
 }
 
-.skila-step.is-lead {
-  border-color: var(--acc);
-}
-
-.skila-header {
+.roadmap-steps {
+  list-style: none;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.skila-letter {
+.roadmap-step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(17, 22, 37, 0.6);
+}
+
+.step-badge {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-sm);
+  background: var(--acc-tint);
+  color: var(--acc);
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 2.5rem;
+  display: grid;
+  place-items: center;
+}
+
+/* ── Method Section (Interactive SKILA Step Tabs) ── */
+.skila-step-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+@media (max-width: 44rem) {
+  .skila-step-bar {
+    display: flex;
+    overflow-x: auto;
+  }
+}
+
+.skila-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--panel);
+  text-align: start;
+  min-inline-size: 7.5rem;
+}
+
+.skila-tab[aria-selected="true"] {
+  border-color: var(--acc);
+  background: var(--panel-2);
+}
+
+.skila-tab[aria-selected="true"]::after {
+  inset: auto 0.875rem 0;
+}
+
+.skila-tab strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.375rem;
   line-height: 1;
   color: var(--fg);
 }
 
-.skila-step.is-lead .skila-letter {
+.skila-tab[aria-selected="true"] strong {
   color: var(--acc);
 }
 
-.skila-tag {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--mut);
-  padding: 0.2rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-}
-
-.skila-step h3 {
-  font-size: 1.15rem;
-}
-
-.skila-step p {
-  font-size: 0.9rem;
+.skila-tab span {
+  font-size: 0.8125rem;
   color: var(--mut);
 }
 
-/* ── Capabilities (Two Worlds) ── */
-.worlds-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  gap: 1.5rem;
-}
-
-.world-card {
-  padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
-  gap: 1.25rem;
-}
-
-.world-card h3 {
-  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
-}
-
+/* ── Capabilities Pills ── */
 .pills {
   display: flex;
   flex-wrap: wrap;
@@ -858,20 +1141,40 @@ a.card:hover {
 }
 
 .pill {
-  border: 1px solid #303744;
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 15, 0.55);
   border-radius: 999px;
   padding: 0.3125rem 0.8125rem;
   font-size: 0.8125rem;
   color: var(--soft);
 }
 
-/* ── Case Study & Built Products ── */
+.bullet-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+
+.bullet-list li svg {
+  flex: none;
+  margin-block-start: 0.2rem;
+}
+
+/* ── Case Study Before/After Interactive Switcher ── */
 .case-panel {
-  background: var(--surface);
-  border: 1px solid #2A303B;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
@@ -882,148 +1185,146 @@ a.card:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding-block-end: 1rem;
+  gap: 1rem;
+  padding-block-end: 1.125rem;
   border-block-end: 1px solid var(--line);
 }
 
-.case-cols {
+.state-switch {
+  display: inline-flex;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  gap: 0.25rem;
+}
+
+.switch-btn {
+  min-block-size: 2.375rem;
+  padding: 0.35rem 1rem;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--mut);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch-btn[aria-pressed="true"] {
+  background: var(--acc);
+  color: #06080D;
+}
+
+.metric-compare {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 1.5rem 2rem;
-}
-
-.case-col {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.case-col p {
-  font-size: 0.95rem;
-  color: var(--soft);
-}
-
-.case-col strong {
-  color: var(--fg);
-}
-
-/* ── Readiness Banner ── */
-.banner-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
-  background: linear-gradient(120deg, rgba(127, 178, 255, 0.08), rgba(20, 23, 29, 0.95));
-  border: 1px solid #2F3B52;
-  border-radius: var(--radius-md);
-}
-
-/* ── Client Impact & Quote ── */
-.impact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
-  align-items: center;
-}
-
-@media (max-width: 52rem) {
-  .impact-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.quote-block {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.quote-block blockquote {
-  margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 500;
-  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 2rem);
-  line-height: 1.3;
-  color: var(--fg);
-  text-wrap: pretty;
-}
-
-.impact-stats {
-  display: grid;
-  gap: 0.875rem;
-}
-
-.stat-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: var(--surface);
+}
+
+.compare-box {
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-}
-
-.stat-row strong {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.5rem;
-  color: var(--acc);
-}
-
-.stat-row span {
-  font-size: 0.9rem;
-  color: var(--soft);
-  text-align: end;
-}
-
-/* ── Contact Section & Accessible Form ── */
-.contact-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  gap: clamp(2rem, 1.5rem + 3vw, 4rem);
-  align-items: start;
-}
-
-@media (max-width: 56rem) {
-  .contact-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-.next-steps {
-  list-style: none;
+  padding: 1.125rem;
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 0.4rem;
 }
 
-.next-steps li {
+.compare-box strong {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.75rem;
+  color: var(--fg);
+}
+
+/* ── Interactive FAQ Accordion (Accordion Guide Compliant) ── */
+.faq-header {
   display: flex;
-  align-items: baseline;
-  gap: 0.875rem;
-  font-size: 0.95rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-item {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: clip;
+}
+
+.faq-item summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.125rem 1.25rem;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  flex-shrink: 0;
+  background-color: var(--acc);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 8 4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+  rotate: -90deg;
+}
+
+.faq-item[open] > summary::before {
+  rotate: 0deg;
+}
+
+.faq-item summary:hover {
+  background: rgba(127, 178, 255, 0.06);
+}
+
+.faq-answer {
+  padding: 0 1.25rem 1.25rem 3rem;
+  font-size: 0.9375rem;
   color: var(--soft);
 }
 
-.contact-form {
-  background: var(--surface);
-  border: 1px solid #2A303B;
-  border-radius: var(--radius-lg);
-  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.125rem 1rem;
-}
-
-@media (max-width: 38rem) {
-  .contact-form {
-    grid-template-columns: minmax(0, 1fr);
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item summary::before {
+    transition: rotate 0.2s ease;
+  }
+  .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.26s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+  .faq-item:not([open])::details-content {
+    block-size: 0;
   }
 }
 
+[command="--toggle-all"][aria-expanded="true"] .lbl-expand,
+[command="--toggle-all"][aria-expanded="false"] .lbl-collapse {
+  display: none;
+}
+
+/* ── Forms (Playground + Contact) ── */
 .field {
   display: flex;
   flex-direction: column;
@@ -1040,7 +1341,6 @@ a.card:hover {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--soft);
-  letter-spacing: 0.02em;
 }
 
 .req-mark {
@@ -1052,9 +1352,7 @@ a.card:hover {
   color: var(--mut);
 }
 
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
+input, select, textarea {
   font: inherit;
   font-size: max(1rem, 1em);
   color: var(--fg);
@@ -1067,21 +1365,49 @@ a.card:hover {
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.contact-form select {
+select {
   appearance: none;
   padding-inline-end: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239BA3B0' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%239AA5BD' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 8 4 4 4-4'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 1.125rem;
 }
 
-.contact-form textarea {
-  min-block-size: 6.75rem;
+textarea {
+  min-block-size: 6.5rem;
   resize: vertical;
 }
 
-/* Validation only after user interaction */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: clamp(2rem, 1.5rem + 3vw, 4rem);
+  align-items: start;
+}
+
+@media (max-width: 56rem) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contact-form {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.125rem 1rem;
+}
+
+@media (max-width: 38rem) {
+  .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .contact-form :is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
   border-color: var(--err);
   background-color: var(--err-bg);
@@ -1110,14 +1436,12 @@ a.card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-block-start: 0.25rem;
 }
 
 .form-status {
   grid-column: 1 / -1;
   font-size: 0.9375rem;
   line-height: 1.5;
-  min-block-size: 0;
 }
 
 .form-status:empty {
@@ -1127,8 +1451,8 @@ a.card:hover {
 .form-status.is-success {
   padding: 0.875rem 1rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(121, 217, 142, 0.35);
-  background: rgba(121, 217, 142, 0.08);
+  border: 1px solid rgba(110, 231, 183, 0.35);
+  background: rgba(110, 231, 183, 0.08);
   color: var(--ok);
 }
 
@@ -1168,18 +1492,6 @@ a.card:hover {
   .footer-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.footer-brand {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-inline-size: 24rem;
-}
-
-.footer-brand p {
-  font-size: 0.925rem;
-  color: var(--mut);
 }
 
 .footer-col {
@@ -1236,13 +1548,13 @@ dialog.info-dialog {
   padding: 1.75rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--line-strong);
-  background: var(--surface-elevated);
+  background: var(--panel-2);
   color: var(--fg);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
 }
 
 dialog.info-dialog::backdrop {
-  background: rgba(5, 6, 8, 0.75);
+  background: rgba(5, 6, 12, 0.75);
   backdrop-filter: blur(4px);
 }
 
@@ -1263,32 +1575,17 @@ dialog.info-dialog::backdrop {
 }
 
 @media (pointer: coarse) {
-  .btn,
-  .contact-form input,
-  .contact-form select {
+  .btn, input, select {
     min-block-size: 3.125rem;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-  }
-}
-
 @media (forced-colors: active) {
-  .card,
-  .hero-visual,
-  .case-panel,
-  .contact-form,
-  .site-menu {
+  .card, .hero-console, .playground-shell, .case-panel, .contact-form, .site-menu {
     border: 1px solid CanvasText;
   }
-  .site-menu a[aria-current="page"] {
-    outline: 2px solid Highlight;
+  .tab-btn[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
   }
 }
 </style>
@@ -1327,332 +1624,474 @@ dialog.info-dialog::backdrop {
       </button>
 
       <ul id="site-menu" class="site-menu" popover="auto">
-        <li><a href="#work">Work</a></li>
+        <li><a href="#playground">Live Lab</a></li>
+        <li><a href="#method">SKILA Method</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
-        <li><a href="#method">Method</a></li>
-        <li><a href="#solutions">Solutions</a></li>
-        <li><a href="#impact">Impact</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
         <li class="mobile-menu-cta"><a href="#contact">Let's Talk</a></li>
       </ul>
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-fill btn-sm header-cta" href="#contact">Let's Talk</a>
+      <a class="btn btn-fill header-cta" href="#contact">Let's Talk</a>
     </div>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="hero-section" style="border-block-start: 0;">
+  <!-- HERO + INTERACTIVE LIVE CONSOLE CARD -->
+  <section class="hero-section glow-top">
     <div class="wrap">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <div class="eyebrow">AI Automation &amp; Interactive Studio</div>
-          <h1 id="main-content" tabindex="-1">Simple systems for complicated businesses.</h1>
-          <p class="hero-lead">TechKilla brings together AI agents, workflow automation, custom software, and interactive experiences built around how your team works.</p>
-          <ul class="bullet-list">
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span><strong>AI Automation:</strong> Eliminate manual handoffs across CRM, ERP, and support.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span><strong>Custom Software:</strong> Production web apps and APIs engineered cleanly to fit.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span><strong>Interactive Tech:</strong> Gamified mechanics and products people return to daily.</span>
-            </li>
-          </ul>
-          <div class="cta-group" style="padding-block-start: 0.25rem;">
-            <a class="btn btn-fill" href="#contact">Start a Conversation</a>
-            <a class="btn btn-line" href="#work">See What We Build</a>
-          </div>
+      <div class="hero-center">
+        <a href="#playground" class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Try the live AI Scoper &amp; Triage Simulator below
+        </a>
+
+        <h1 id="main-content" tabindex="-1">
+          Simple systems for <span class="gradient-text">complicated businesses.</span>
+        </h1>
+
+        <p class="hero-lead">
+          TechKilla unites autonomous AI agents, custom software, and interactive products—engineered around how your team actually operates.
+        </p>
+
+        <div class="cta-group" style="justify-content: center;">
+          <a class="btn btn-fill" href="#playground">Launch Interactive Lab</a>
+          <a class="btn btn-line" href="#contact">Start a Conversation</a>
         </div>
 
-        <aside class="hero-visual" aria-label="TechKilla system blueprint">
-          <div class="visual-top">
-            <span class="eyebrow">TechKilla Core Blueprint</span>
-            <span class="status-badge"><span class="status-dot" aria-hidden="true"></span>Production Ready</span>
-          </div>
-          <svg viewBox="0 0 440 272" role="img" aria-label="Data inputs flow into the central TechKilla AI engine and power automation workflows, custom software, and interactive products.">
-            <g stroke="#2F3744" stroke-width="1.75" fill="none">
-              <path d="M122 52 C164 52, 164 136, 194 136"/>
-              <path d="M122 136 L194 136"/>
-              <path d="M122 220 C164 220, 164 136, 194 136"/>
-              <path d="M276 136 C302 136, 302 52, 322 52"/>
-              <path d="M276 136 L322 136"/>
-              <path d="M276 136 C302 136, 302 220, 322 220"/>
-            </g>
-            <!-- Input Nodes -->
-            <g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#C2C8D2" text-anchor="middle">
-              <rect x="6" y="30" width="116" height="44" rx="8" fill="#101216" stroke="#343C4A"/>
-              <text x="64" y="57">CRM &amp; Leads</text>
-              <rect x="6" y="114" width="116" height="44" rx="8" fill="#101216" stroke="#343C4A"/>
-              <text x="64" y="141">Docs &amp; Emails</text>
-              <rect x="6" y="198" width="116" height="44" rx="8" fill="#101216" stroke="#343C4A"/>
-              <text x="64" y="225">App Events</text>
-            </g>
-            <!-- Central Engine -->
-            <circle cx="235" cy="136" r="50" fill="#14171D" stroke="#7FB2FF" stroke-width="2.25"/>
-            <text x="235" y="131" text-anchor="middle" fill="#F1F3F6" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="16">TechKilla</text>
-            <text x="235" y="151" text-anchor="middle" fill="#7FB2FF" font-family="Inter, sans-serif" font-weight="500" font-size="12">SKILA Core</text>
-            <!-- Output Nodes -->
-            <g font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" fill="#F1F3F6" text-anchor="middle">
-              <rect x="322" y="30" width="112" height="44" rx="8" fill="#191D25" stroke="#4D6691"/>
-              <text x="378" y="57">AI Agents</text>
-              <rect x="322" y="114" width="112" height="44" rx="8" fill="#191D25" stroke="#4D6691"/>
-              <text x="378" y="141">Custom APIs</text>
-              <rect x="322" y="198" width="112" height="44" rx="8" fill="#191D25" stroke="#3B6E69"/>
-              <text x="378" y="225">Interactive UX</text>
-            </g>
-          </svg>
-          <div class="visual-metrics">
-            <div class="metric-item">
-              <strong>84%</strong>
-              <span>Fewer manual tasks</span>
-            </div>
-            <div class="metric-item">
-              <strong>5 Phases</strong>
-              <span>SKILA framework</span>
-            </div>
-            <div class="metric-item">
-              <strong>24/7</strong>
-              <span>Automated ops</span>
-            </div>
-          </div>
-        </aside>
+        <ul class="hero-chips">
+          <li>AI Agents &amp; Triage</li>
+          <li>API &amp; ERP Integrations</li>
+          <li>Custom Full-Stack Software</li>
+          <li>Gamification &amp; Interactive UX</li>
+        </ul>
       </div>
 
-      <div class="pillar-strip">
-        <div class="pillar-item">
-          <div class="pillar-head">
-            <span class="icon-chip" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+      <!-- Interactive Live System Switcher -->
+      <div class="hero-console" aria-label="Interactive TechKilla system preview">
+        <div class="console-topbar">
+          <div class="console-title">
+            <span class="window-dots" aria-hidden="true">
+              <i style="background: rgba(255, 110, 110, 0.75);"></i>
+              <i style="background: rgba(127, 178, 255, 0.75);"></i>
+              <i style="background: rgba(94, 234, 212, 0.8);"></i>
             </span>
-            <h3>AI-Powered Automation</h3>
+            <span class="mono">techkilla-core · production-blueprint</span>
           </div>
-          <p>Same outcomes with far fewer manual steps.</p>
+          <span class="status-pill"><span class="pulse-dot" aria-hidden="true"></span>Interactive Preview</span>
         </div>
-        <div class="pillar-item">
-          <div class="pillar-head">
-            <span class="icon-chip" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
-            </span>
-            <h3>Custom Software</h3>
-          </div>
-          <p>Engineered for your exact workflow, not forced templates.</p>
+
+        <div class="tablist" focusgroup="tablist nomemory" aria-label="TechKilla live system views">
+          <button type="button" class="tab-btn" id="hero-tab-agents" role="tab" aria-selected="true" focusgroupstart>01 · AI Agents</button>
+          <button type="button" class="tab-btn" id="hero-tab-mesh" role="tab" aria-selected="false">02 · API Mesh</button>
+          <button type="button" class="tab-btn" id="hero-tab-ux" role="tab" aria-selected="false">03 · Interactive UX</button>
         </div>
-        <div class="pillar-item">
-          <div class="pillar-head">
-            <span class="icon-chip teal" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-            </span>
-            <h3>Interactive Technology</h3>
+
+        <div class="tab-panels">
+          <div role="tabpanel" aria-labelledby="hero-tab-agents" tabindex="0">
+            <div class="tab-panel-inner">
+              <div class="console-body">
+                <div class="terminal-box dots">
+                  <div class="eyebrow">Autonomous Triage &amp; Routing Pipeline</div>
+                  <pre class="terminal-code"><code><span class="t-cmd">$ POST /api/v1/automation/simulate</span>
+<span class="t-warn">→ inbound:</span> "Urgent: ERP webhook failed on 42 orders"
+<span class="t-ok">✓ category:</span> System Incident  · priority: URGENT
+<span class="t-ok">✓ action:</span>   Paged on-call + synced retry queue (14ms)</code></pre>
+                </div>
+                <div class="metric-panel">
+                  <div>
+                    <div class="eyebrow eyebrow-muted">Manual Ops Reduced</div>
+                    <div class="big-stat">84<span style="font-size: 1.25rem; color: var(--mut);">%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="inline-size: 84%;"></div></div>
+                  </div>
+                  <ul class="mini-checks">
+                    <li>✓ Instant lead &amp; ticket scoring</li>
+                    <li>✓ Human approval for critical writes</li>
+                    <li>✓ Zero copy-paste handoffs</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-          <p>Engaging product loops that bring users back.</p>
-        </div>
-        <div class="pillar-item">
-          <div class="pillar-head">
-            <span class="icon-chip" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 7h4v4"/></svg>
-            </span>
-            <h3>Measurable Impact</h3>
+
+          <div role="tabpanel" aria-labelledby="hero-tab-mesh" hidden="until-found">
+            <div class="tab-panel-inner">
+              <div class="console-body">
+                <div class="terminal-box dots">
+                  <div class="eyebrow">Event-Driven CRM &amp; ERP Sync</div>
+                  <pre class="terminal-code"><code><span class="t-cmd">$ sync.mesh --source shopify --target erp,slack</span>
+<span class="t-ok">✓ order #TK-9482</span> validated &amp; deduplicated
+<span class="t-ok">✓ invoice pdf</span>    parsed + posted to ledger
+<span class="t-ok">✓ dispatch team</span>  notified in &lt; 90 seconds</code></pre>
+                </div>
+                <div class="metric-panel">
+                  <div>
+                    <div class="eyebrow eyebrow-muted">Order Routing Speed</div>
+                    <div class="big-stat">&lt; 90<span style="font-size: 1.25rem; color: var(--mut);"> sec</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="inline-size: 94%;"></div></div>
+                  </div>
+                  <ul class="mini-checks">
+                    <li>✓ Idempotent webhook retries</li>
+                    <li>✓ Schema validation at edge</li>
+                    <li>✓ Live audit log per transaction</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </div>
-          <p>Hours saved and ROI tracked from first launch.</p>
+
+          <div role="tabpanel" aria-labelledby="hero-tab-ux" hidden="until-found">
+            <div class="tab-panel-inner">
+              <div class="console-body">
+                <div class="terminal-box dots">
+                  <div class="eyebrow" style="color: var(--teal);">Real-Time Gamification Engine</div>
+                  <pre class="terminal-code"><code><span class="t-cmd">$ playcore.event("milestone_unlocked")</span>
+<span class="t-ok">✓ streak:</span>      14-day active user multiplier
+<span class="t-ok">✓ leaderboard:</span> pushed via WebSocket in 11ms
+<span class="t-ok">✓ reward:</span>      badge + tier upgrade persisted</code></pre>
+                </div>
+                <div class="metric-panel">
+                  <div>
+                    <div class="eyebrow eyebrow-muted">Day-7 User Retention Lift</div>
+                    <div class="big-stat">+42<span style="font-size: 1.25rem; color: var(--mut);">%</span></div>
+                    <div class="progress-track"><div class="progress-fill" style="inline-size: 78%;"></div></div>
+                  </div>
+                  <ul class="mini-checks">
+                    <li>✓ WebSocket real-time state sync</li>
+                    <li>✓ Streaks, XP &amp; challenge loops</li>
+                    <li>✓ Built for web &amp; mobile apps</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
-    <div class="wrap split-layout">
-      <div class="section-head">
-        <div class="eyebrow">Why Teams Stall</div>
-        <h2>Growth creates complexity before it creates scale.</h2>
-        <p>As your business expands, tools and approvals multiply. Work slows down between teams because systems never speak to each other.</p>
-        <div>
-          <a class="card-link" href="#method" style="padding-block-start: 0;">See how TechKilla brings it together <span aria-hidden="true">→</span></a>
-        </div>
+  <!-- TECH MARQUEE WITH ACCESSIBLE PAUSE CONTROL -->
+  <section class="marquee-band" aria-label="Technology stack">
+    <div class="wrap marquee-header">
+      <span class="eyebrow eyebrow-muted">Built on proven production stacks</span>
+      <button type="button" class="pause-btn" id="marquee-toggle">Pause ticker</button>
+    </div>
+    <div class="marquee-viewport" id="marquee-viewport">
+      <div class="marquee-track">
+        <span class="marquee-item">Node.js 22</span>
+        <span class="marquee-item">OpenAI &amp; Gemini</span>
+        <span class="marquee-item">PostgreSQL</span>
+        <span class="marquee-item">Redis Streams</span>
+        <span class="marquee-item">n8n Pipelines</span>
+        <span class="marquee-item">LangGraph</span>
+        <span class="marquee-item">Docker &amp; Nginx</span>
+        <span class="marquee-item">WebSockets</span>
+        <span class="marquee-item">Playwright</span>
+        <span class="marquee-item">Node.js 22</span>
+        <span class="marquee-item">OpenAI &amp; Gemini</span>
+        <span class="marquee-item">PostgreSQL</span>
+        <span class="marquee-item">Redis Streams</span>
+        <span class="marquee-item">n8n Pipelines</span>
+        <span class="marquee-item">LangGraph</span>
+        <span class="marquee-item">Docker &amp; Nginx</span>
+        <span class="marquee-item">WebSockets</span>
+        <span class="marquee-item">Playwright</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE INTERACTIVE PLAYGROUND (WIRED TO REAL BACKEND APIS) -->
+  <section id="playground" class="section">
+    <div class="wrap section-inner">
+      <div class="section-head centered">
+        <div class="eyebrow">Live Interactive Lab</div>
+        <h2>Test TechKilla's automation engines live.</h2>
+        <p>Don't just read slides. Generate a real 5-phase SKILA architecture scope or run a live AI ticket triage simulation right here.</p>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-          </span>
-          <h3>Disconnected data</h3>
-          <p>Customer and billing records sit in separate sheets that fall out of sync.</p>
+      <div class="playground-shell">
+        <div class="tablist" focusgroup="tablist nomemory" aria-label="Interactive lab tools">
+          <button type="button" class="tab-btn" id="pg-tab-scoper" role="tab" aria-selected="true" focusgroupstart>AI SKILA Project Scoper</button>
+          <button type="button" class="tab-btn" id="pg-tab-triage" role="tab" aria-selected="false">AI Ticket &amp; Doc Triage Simulator</button>
         </div>
-        <div class="card">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          </span>
-          <h3>Tool sprawl</h3>
-          <p>Staff switch across tabs, dashboards, and exports just to finish one task.</p>
-        </div>
-        <div class="card">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </span>
-          <h3>Manual handoffs</h3>
-          <p>Skilled engineers and ops leads waste hours copying status updates by hand.</p>
-        </div>
-        <div class="card">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" d="M12 6v6l4 2"/></svg>
-          </span>
-          <h3>Approval delays</h3>
-          <p>Routine decisions stall in email threads instead of routing automatically.</p>
+
+        <div class="tab-panels">
+          <!-- Panel 1: Live AI Project Scoper -->
+          <div role="tabpanel" aria-labelledby="pg-tab-scoper" tabindex="0">
+            <div class="tab-panel-inner">
+              <div class="pg-grid">
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div>
+                    <div class="eyebrow eyebrow-muted" style="margin-block-end: 0.5rem;">Quick Scenario Presets</div>
+                    <div class="preset-row" id="scoper-presets">
+                      <button type="button" class="chip-btn is-active" data-company="FreightBridge Ops" data-domain="Logistics" data-problem="Too much manual work" data-stage="Ready to build">Logistics Automation</button>
+                      <button type="button" class="chip-btn" data-company="NextGen Commerce" data-domain="E-Commerce" data-problem="Systems don't communicate" data-stage="Improving an existing system">ERP &amp; CRM Sync</button>
+                      <button type="button" class="chip-btn" data-company="QuestLearn App" data-domain="EdTech" data-problem="Product needs more engagement" data-stage="Ready to build">Gamified App</button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="pg-company">Company / Project Name</label>
+                    <input id="pg-company" type="text" value="FreightBridge Ops" placeholder="e.g. Acme Corp">
+                  </div>
+                  <div class="field">
+                    <label for="pg-domain">Industry / Domain</label>
+                    <input id="pg-domain" type="text" value="Logistics" placeholder="e.g. FinTech, Healthcare, Retail">
+                  </div>
+                  <div class="field">
+                    <label for="pg-problem">Primary Bottleneck</label>
+                    <select id="pg-problem">
+                      <option value="Too much manual work">Too much manual work</option>
+                      <option value="Systems don't communicate">Systems don't communicate</option>
+                      <option value="Need to build a product">Need to build a product</option>
+                      <option value="Product needs more engagement">Product needs more engagement</option>
+                    </select>
+                  </div>
+
+                  <div class="cta-group">
+                    <button type="button" class="btn btn-fill" id="run-scoper-btn">Generate Live SKILA Blueprint</button>
+                  </div>
+                </div>
+
+                <div class="pg-output" id="scoper-output" aria-live="polite">
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                    <span class="eyebrow">Generated Architecture Scope</span>
+                    <span class="status-pill" id="scoper-eta">Est. 6 Weeks · 120 hrs/mo saved</span>
+                  </div>
+                  <p id="scoper-summary" style="font-size: 0.95rem; color: var(--fg); font-weight: 500;">Tailored automated strategy for FreightBridge Ops to eliminate "Too much manual work" in Logistics operations.</p>
+                  <div id="scoper-stack" class="pills">
+                    <span class="pill">Node.js / Express</span>
+                    <span class="pill">PostgreSQL</span>
+                    <span class="pill">Redis Queue</span>
+                    <span class="pill">Docker</span>
+                  </div>
+                  <ol class="roadmap-steps" id="scoper-steps">
+                    <li class="roadmap-step"><span class="step-badge">S</span><div><strong>Scope (Week 1)</strong><p style="font-size: 0.85rem; color: var(--mut);">Map bottlenecks, API boundaries, and security compliance.</p></div></li>
+                    <li class="roadmap-step"><span class="step-badge">K</span><div><strong>Knit (Weeks 2–3)</strong><p style="font-size: 0.85rem; color: var(--mut);">Connect CRM, ERP, and webhooks into one reliable mesh.</p></div></li>
+                    <li class="roadmap-step"><span class="step-badge">I</span><div><strong>Implement (Week 4)</strong><p style="font-size: 0.85rem; color: var(--mut);">Build tested AI triage agents and custom operator controls.</p></div></li>
+                    <li class="roadmap-step"><span class="step-badge">L</span><div><strong>Launch (Week 5)</strong><p style="font-size: 0.85rem; color: var(--mut);">Zero-downtime rollout with live monitoring &amp; playbooks.</p></div></li>
+                    <li class="roadmap-step"><span class="step-badge">A</span><div><strong>Accelerate (Week 6+)</strong><p style="font-size: 0.85rem; color: var(--mut);">Continuous ROI tracking and model prompt tuning.</p></div></li>
+                  </ol>
+                  <div>
+                    <a href="#contact" class="card-link" id="apply-scope-link">Use this blueprint in my inquiry <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Live AI Document & Ticket Triage Simulator -->
+          <div role="tabpanel" aria-labelledby="pg-tab-triage" hidden="until-found">
+            <div class="tab-panel-inner">
+              <div class="pg-grid">
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div>
+                    <div class="eyebrow eyebrow-muted" style="margin-block-end: 0.5rem;">Try Sample Incoming Messages</div>
+                    <div class="preset-row" id="triage-presets">
+                      <button type="button" class="chip-btn is-active" data-text="URGENT: Our checkout webhook crashed and ERP sync is down for 120 orders!">Urgent Incident</button>
+                      <button type="button" class="chip-btn" data-text="Hi team, we need a custom quote and pricing breakdown to automate 500 weekly invoices.">Quote Request</button>
+                      <button type="button" class="chip-btn" data-text="Looking to integrate our Postgres warehouse database with HubSpot API automatically.">API Integration</button>
+                    </div>
+                  </div>
+
+                  <div class="field">
+                    <label for="triage-input">Incoming Ticket / Email / Webhook Payload</label>
+                    <textarea id="triage-input">URGENT: Our checkout webhook crashed and ERP sync is down for 120 orders!</textarea>
+                  </div>
+
+                  <div class="cta-group">
+                    <button type="button" class="btn btn-fill" id="run-triage-btn">Run AI Triage Engine</button>
+                  </div>
+                </div>
+
+                <div class="pg-output" id="triage-output" aria-live="polite">
+                  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                    <span class="eyebrow">Live Triage Analysis</span>
+                    <span class="status-pill" id="triage-latency">Ready · &lt; 10ms</span>
+                  </div>
+                  <pre class="terminal-code" id="triage-json" style="background: var(--panel); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--line);"><code>{
+  "category": "System Incident",
+  "priority": "Urgent",
+  "sentiment": "Negative / Distressed",
+  "recommendedNextStep": "Immediate On-call Routing",
+  "confidenceScore": 0.94
+}</code></pre>
+                  <div id="triage-keywords" class="pills">
+                    <span class="pill">urgent</span>
+                    <span class="pill">checkout</span>
+                    <span class="pill">webhook</span>
+                    <span class="pill">orders</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="method" class="section">
+  <!-- INTERACTIVE SKILA METHODOLOGY (5-TAB EXPLORER) -->
+  <section id="method" class="section section-alt">
     <div class="wrap section-inner">
       <div class="section-head">
-        <div class="eyebrow">TechKilla Method</div>
-        <h2>We start with the problem, then ship with SKILA.</h2>
-        <p>Before writing a single line of code, we map how work actually moves through your team—then execute across five disciplined stages.</p>
+        <div class="eyebrow">SKILA Delivery Framework</div>
+        <h2>Five focused phases. Zero guesswork.</h2>
+        <p>Explore each stage of how we move from tangled spreadsheets to reliable production infrastructure.</p>
       </div>
 
-      <ol class="approach-list" aria-label="Delivery lifecycle overview">
-        <li class="approach-item">
-          <span class="approach-num">01 · BOTTLENECK</span>
-          <h3>Find the friction</h3>
-          <p>Pinpoint manual tasks costing hours each week.</p>
-        </li>
-        <li class="approach-item">
-          <span class="approach-num">02 · AUDIT</span>
-          <h3>Map the workflow</h3>
-          <p>Trace tools, handoffs, and data edges clearly.</p>
-        </li>
-        <li class="approach-item">
-          <span class="approach-num">03 · ARCHITECT</span>
-          <h3>Design clean logic</h3>
-          <p>Define resilient rules and fallbacks upfront.</p>
-        </li>
-        <li class="approach-item">
-          <span class="approach-num">04 · SHIP</span>
-          <h3>Deploy to production</h3>
-          <p>Test, monitor, and integrate without downtime.</p>
-        </li>
-        <li class="approach-item">
-          <span class="approach-num">05 · SCALE</span>
-          <h3>Compound gains</h3>
-          <p>Tune prompts and APIs as volume grows.</p>
-        </li>
-      </ol>
+      <div>
+        <div class="tablist skila-step-bar" focusgroup="tablist nomemory" aria-label="SKILA delivery phases">
+          <button type="button" class="tab-btn skila-tab" id="skila-s" role="tab" aria-selected="true" focusgroupstart>
+            <strong>S</strong><span>Scope · Wk 1</span>
+          </button>
+          <button type="button" class="tab-btn skila-tab" id="skila-k" role="tab" aria-selected="false">
+            <strong>K</strong><span>Knit · Wk 2–3</span>
+          </button>
+          <button type="button" class="tab-btn skila-tab" id="skila-i" role="tab" aria-selected="false">
+            <strong>I</strong><span>Implement · Wk 4–5</span>
+          </button>
+          <button type="button" class="tab-btn skila-tab" id="skila-l" role="tab" aria-selected="false">
+            <strong>L</strong><span>Launch · Wk 6</span>
+          </button>
+          <button type="button" class="tab-btn skila-tab" id="skila-a" role="tab" aria-selected="false">
+            <strong>A</strong><span>Accelerate · Ongoing</span>
+          </button>
+        </div>
 
-      <div class="skila-grid">
-        <div class="skila-step is-lead">
-          <div class="skila-header">
-            <span class="skila-letter">S</span>
-            <span class="skila-tag">Week 1</span>
+        <div class="tab-panels" style="margin-block-start: 1rem;">
+          <div role="tabpanel" aria-labelledby="skila-s" tabindex="0">
+            <div class="card console-body">
+              <div>
+                <div class="eyebrow">Phase 01 · Scope (Week 1)</div>
+                <h3 style="margin-block: 0.35rem 0.625rem;">Audit the real bottleneck before writing code.</h3>
+                <p>We shadow how your team actually moves data, map API gaps, and lock down security boundaries so engineering hours go strictly into high-ROI automation.</p>
+              </div>
+              <ul class="bullet-list">
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>System architecture diagram &amp; failure map</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Access &amp; data-privacy boundary checklist</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Fixed sprint milestone schedule</span></li>
+              </ul>
+            </div>
           </div>
-          <h3>Scope</h3>
-          <p>Audit operational bottlenecks, security rules, and system boundaries before coding.</p>
-        </div>
-        <div class="skila-step">
-          <div class="skila-header">
-            <span class="skila-letter">K</span>
-            <span class="skila-tag">Weeks 2–3</span>
+
+          <div role="tabpanel" aria-labelledby="skila-k" hidden="until-found">
+            <div class="card console-body">
+              <div>
+                <div class="eyebrow">Phase 02 · Knit (Weeks 2–3)</div>
+                <h3 style="margin-block: 0.35rem 0.625rem;">Connect silos into one event-driven backbone.</h3>
+                <p>We replace manual CSV exports and copy-paste handoffs with validated webhooks, queues, and schema-checked API connectors.</p>
+              </div>
+              <ul class="bullet-list">
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Idempotent CRM, ERP &amp; billing sync</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Retry queues &amp; dead-letter alerting</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Staging environment with real sample payloads</span></li>
+              </ul>
+            </div>
           </div>
-          <h3>Knit</h3>
-          <p>Connect CRMs, databases, and webhooks so data moves cleanly without retyping.</p>
-        </div>
-        <div class="skila-step">
-          <div class="skila-header">
-            <span class="skila-letter">I</span>
-            <span class="skila-tag">Weeks 4–5</span>
+
+          <div role="tabpanel" aria-labelledby="skila-i" hidden="until-found">
+            <div class="card console-body">
+              <div>
+                <div class="eyebrow">Phase 03 · Implement (Weeks 4–5)</div>
+                <h3 style="margin-block: 0.35rem 0.625rem;">Ship tested AI agents and interactive interfaces.</h3>
+                <p>Whether you need LLM triage pipelines, custom operator dashboards, or gamified engagement loops, every module is verified by automated tests.</p>
+              </div>
+              <ul class="bullet-list">
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Deterministic fallbacks alongside AI models</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Human-in-the-loop approval gates</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>CI test suite &amp; security checks on every PR</span></li>
+              </ul>
+            </div>
           </div>
-          <h3>Implement</h3>
-          <p>Build custom AI agents, APIs, and interfaces in modular, tested milestones.</p>
-        </div>
-        <div class="skila-step">
-          <div class="skila-header">
-            <span class="skila-letter">L</span>
-            <span class="skila-tag">Week 6</span>
+
+          <div role="tabpanel" aria-labelledby="skila-l" hidden="until-found">
+            <div class="card console-body">
+              <div>
+                <div class="eyebrow">Phase 04 · Launch (Week 6)</div>
+                <h3 style="margin-block: 0.35rem 0.625rem;">Zero-downtime rollout with live observability.</h3>
+                <p>We deploy behind hardened Nginx reverse proxies, automated TLS, rate limits, and health probes—then walk your operators through every screen.</p>
+              </div>
+              <ul class="bullet-list">
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Live health probes, logs &amp; uptime alerts</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Automated encrypted database backups</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Team runbook &amp; handoff workshop</span></li>
+              </ul>
+            </div>
           </div>
-          <h3>Launch</h3>
-          <p>Roll out to production with live alerts, telemetry, and team playbooks.</p>
-        </div>
-        <div class="skila-step">
-          <div class="skila-header">
-            <span class="skila-letter">A</span>
-            <span class="skila-tag">Ongoing</span>
+
+          <div role="tabpanel" aria-labelledby="skila-a" hidden="until-found">
+            <div class="card console-body">
+              <div>
+                <div class="eyebrow" style="color: var(--teal);">Phase 05 · Accelerate (Ongoing)</div>
+                <h3 style="margin-block: 0.35rem 0.625rem;">Compound hours saved as volume scales.</h3>
+                <p>We monitor edge cases, tune AI prompt accuracy, eliminate newly emerging bottlenecks, and expand automation across adjacent teams.</p>
+              </div>
+              <ul class="bullet-list">
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Monthly ROI &amp; latency telemetry review</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Prompt, model &amp; rule calibration</span></li>
+                <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Priority feature sprints as you grow</span></li>
+              </ul>
+            </div>
           </div>
-          <h3>Accelerate</h3>
-          <p>Measure time saved, refine model accuracy, and expand automation coverage.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="capabilities" class="section section-alt">
+  <!-- CAPABILITIES -->
+  <section id="capabilities" class="section">
     <div class="wrap section-inner">
       <div class="section-head">
         <div class="eyebrow">Capabilities</div>
-        <h2>Two worlds. One engineering team.</h2>
-        <p>One removes repetitive overhead from your operations. The other builds interactive products customers love coming back to.</p>
+        <h2>Two worlds. One engineering studio.</h2>
+        <p>One removes manual drag across your business infrastructure. The other builds interactive products customers come back to daily.</p>
       </div>
 
-      <div class="worlds-grid">
-        <article class="card world-card">
+      <div class="grid-2">
+        <article class="card">
+          <span class="icon-chip" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+          </span>
           <div class="eyebrow">World 01 · Systems</div>
           <h3>AI &amp; Automation</h3>
           <ul class="bullet-list">
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span>Autonomous document triage, lead scoring, and support copilots.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span>Self-healing API pipelines linking CRM, billing, and ERP tools.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span>Custom full-stack web apps and internal operator portals.</span>
-            </li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Autonomous document triage, lead scoring &amp; support agents.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Self-healing API pipelines syncing CRM, billing &amp; ERP.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Custom full-stack web apps and internal operator consoles.</span></li>
           </ul>
           <ul class="pills">
             <li class="pill">AI Agents</li>
             <li class="pill">Workflow Pipelines</li>
             <li class="pill">Document AI</li>
             <li class="pill">API Integrations</li>
-            <li class="pill">Custom Web Apps</li>
-            <li class="pill">Back-Office Ops</li>
+            <li class="pill">Custom Software</li>
           </ul>
-          <a class="card-link" href="#contact" data-prefill-problem="Too much manual work">Scope an automation system <span aria-hidden="true">→</span></a>
+          <a class="card-link" href="#contact" data-prefill-problem="Too much manual work">Scope an AI system <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card world-card">
+        <article class="card">
+          <span class="icon-chip teal" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </span>
           <div class="eyebrow" style="color: var(--teal);">World 02 · Experiences</div>
           <h3>Gaming &amp; Interactive</h3>
           <ul class="bullet-list">
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span>Browser and mobile games engineered for smooth frame rates.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span>Retention streaks, real-time leaderboards, and reward mechanics.</span>
-            </li>
-            <li>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg>
-              <span>Interactive product demos and branded digital worlds.</span>
-            </li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Smooth browser &amp; mobile games built for high concurrency.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Live leaderboards, daily streaks &amp; reward retention loops.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Interactive product demos &amp; branded digital launches.</span></li>
           </ul>
           <ul class="pills">
             <li class="pill">Game Development</li>
             <li class="pill">Gamification</li>
             <li class="pill">Interactive Demos</li>
             <li class="pill">Engagement Loops</li>
-            <li class="pill">Real-Time Platforms</li>
-            <li class="pill">Game Publishing</li>
+            <li class="pill">Real-Time UI</li>
           </ul>
           <a class="card-link" style="color: var(--teal);" href="#contact" data-prefill-problem="Product needs more engagement">Build an interactive experience <span aria-hidden="true">→</span></a>
         </article>
@@ -1660,34 +2099,46 @@ dialog.info-dialog::backdrop {
     </div>
   </section>
 
-  <section id="work" class="section">
+  <!-- INTERACTIVE CASE STUDY + BUILT PRODUCTS -->
+  <section id="work" class="section section-alt">
     <div class="wrap section-inner">
       <div class="section-head">
         <div class="eyebrow">Work &amp; Products</div>
-        <h2>Technology built around real operational constraints.</h2>
-        <p>From enterprise back-office pipelines to high-retention interactive software, here is what our systems look like in production.</p>
+        <h2>Measured outcomes in production.</h2>
+        <p>Toggle between the before-and-after operational reality of our flagship logistics automation rollout.</p>
       </div>
 
       <div class="case-panel">
         <div class="case-header">
           <div>
             <div class="eyebrow">Featured Case Study</div>
-            <h3 style="margin-block-start: 0.25rem;">Multi-Region Logistics &amp; Dispatch Automation</h3>
+            <h3 style="margin-block-start: 0.25rem;">Multi-Region Logistics &amp; Dispatch Mesh</h3>
           </div>
-          <span class="status-badge">84% Less Manual Entry</span>
+          <div class="state-switch" role="group" aria-label="Compare before and after TechKilla">
+            <button type="button" class="switch-btn" id="btn-case-before" aria-pressed="false">Before TechKilla</button>
+            <button type="button" class="switch-btn" id="btn-case-after" aria-pressed="true">After TechKilla</button>
+          </div>
         </div>
-        <div class="case-cols">
-          <div class="case-col">
-            <div class="eyebrow eyebrow-muted">Before</div>
-            <p>Carrier manifests and purchase orders arrived across six disconnected spreadsheets and email threads, costing staff <strong>38+ hours weekly</strong> in manual reconciliation.</p>
+
+        <p id="case-narrative" style="font-size: 1rem; color: var(--soft);">
+          Deployed an automated document-parsing agent, Node.js webhook sync mesh, and exception dashboard tying CRM, warehouse ERP, and Slack alerts together—cutting manual entry by 84%.
+        </p>
+
+        <div class="metric-compare">
+          <div class="compare-box">
+            <span class="eyebrow eyebrow-muted">Manual Entry Weekly</span>
+            <strong id="case-m1" style="color: var(--ok);">6 hrs / wk</strong>
+            <span id="case-m1-sub" style="font-size: 0.85rem; color: var(--mut);">Down from 38+ hrs/wk (-84%)</span>
           </div>
-          <div class="case-col">
-            <div class="eyebrow eyebrow-muted">TechKilla Build</div>
-            <p>Deployed an automated document-extraction agent, Node.js webhook sync mesh, and exception dashboard tying CRM, warehouse ERP, and Slack alerts together.</p>
+          <div class="compare-box">
+            <span class="eyebrow eyebrow-muted">Order Routing Time</span>
+            <strong id="case-m2" style="color: var(--acc);">&lt; 90 sec</strong>
+            <span id="case-m2-sub" style="font-size: 0.85rem; color: var(--mut);">Down from 18 hours in email</span>
           </div>
-          <div class="case-col">
-            <div class="eyebrow eyebrow-muted">After</div>
-            <p>Cut manual data entry by <strong>84%</strong>, automated order routing to <strong>under 90 seconds</strong>, and reclaimed <strong>140+ team hours</strong> every month.</p>
+          <div class="compare-box">
+            <span class="eyebrow eyebrow-muted">Monthly Hours Reclaimed</span>
+            <strong id="case-m3" style="color: var(--teal);">140+ hrs</strong>
+            <span id="case-m3-sub" style="font-size: 0.85rem; color: var(--mut);">Zero manual copy-paste errors</span>
           </div>
         </div>
       </div>
@@ -1695,148 +2146,83 @@ dialog.info-dialog::backdrop {
       <div style="display: flex; flex-direction: column; gap: 1rem;">
         <div class="eyebrow eyebrow-muted">Products &amp; Systems We've Built</div>
         <div class="grid-3">
-          <a href="#contact" class="card" data-prefill-problem="Too much manual work">
-            <span class="icon-chip" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-            </span>
+          <a href="#playground" class="card">
+            <span class="icon-chip" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
             <div class="eyebrow">AI &amp; Workflow Engine</div>
             <h3>PulseFlow Triage</h3>
-            <p>Scores inbound leads, classifies urgent support tickets, and syncs structured records straight into CRM pipelines.</p>
-            <span class="card-link">Request demo <span aria-hidden="true">→</span></span>
+            <p>Scores inbound leads, classifies urgent support tickets, and routes clean payloads into CRM pipelines.</p>
+            <span class="card-link">Try live in lab <span aria-hidden="true">→</span></span>
           </a>
           <a href="#contact" class="card" data-prefill-problem="Need to build a product">
-            <span class="icon-chip" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </span>
-            <div class="eyebrow">Autonomous QA &amp; Ops</div>
+            <span class="icon-chip violet" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <div class="eyebrow" style="color: var(--violet);">Autonomous QA &amp; Ops</div>
             <h3>ShadowFix Core</h3>
-            <p>Monitors production services, traces root-cause regressions, and validates automated code fixes before deployment.</p>
-            <span class="card-link">Explore architecture <span aria-hidden="true">→</span></span>
+            <p>Reproduces failing production requests, locates root causes, and prepares human-approved patches.</p>
+            <span class="card-link" style="color: var(--violet);">Explore architecture <span aria-hidden="true">→</span></span>
           </a>
           <a href="#contact" class="card" data-prefill-problem="Product needs more engagement">
-            <span class="icon-chip teal" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-            </span>
+            <span class="icon-chip teal" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 3 20 12 6 21 6 3"/></svg></span>
             <div class="eyebrow" style="color: var(--teal);">Gaming &amp; Retention</div>
             <h3>PlayCore Studio</h3>
-            <p>Modular gamification SDK adding live leaderboards, daily streaks, and interactive reward loops to digital products.</p>
-            <span class="card-link" style="color: var(--teal);">View capabilities <span aria-hidden="true">→</span></span>
+            <p>Modular gamification SDK powering live leaderboards, daily streaks, and interactive reward loops.</p>
+            <span class="card-link" style="color: var(--teal);">Build with PlayCore <span aria-hidden="true">→</span></span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="solutions" class="section section-alt">
-    <div class="wrap section-inner">
-      <div class="section-head">
-        <div class="eyebrow">Who We Work With</div>
-        <h2>What bottleneck are you solving first?</h2>
-        <p>Pick your biggest constraint to jump straight into a scoped discussion with our engineering team.</p>
-      </div>
-
-      <div class="solutions-grid">
-        <a href="#contact" class="card solution-card" data-prefill-problem="Too much manual work">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-          </span>
-          <div class="solution-body">
-            <div class="eyebrow">Operations</div>
-            <h3>Too much manual work</h3>
-            <p>Eliminate repetitive data entry, invoice checking, and routine ticket sorting.</p>
-            <span class="card-link">AI &amp; Automation <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a href="#contact" class="card solution-card" data-prefill-problem="Systems don't communicate">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-          </span>
-          <div class="solution-body">
-            <div class="eyebrow">Integrations</div>
-            <h3>Systems don't talk</h3>
-            <p>Sync records automatically across CRM, ERP, billing, and custom databases.</p>
-            <span class="card-link">API Mesh <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a href="#contact" class="card solution-card" data-prefill-problem="Need to build a product">
-          <span class="icon-chip" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path stroke-linecap="round" d="M8 21h8m-4-4v4"/></svg>
-          </span>
-          <div class="solution-body">
-            <div class="eyebrow">Engineering</div>
-            <h3>Need to ship a product</h3>
-            <p>Take your platform from architecture spec to hardened cloud deployment.</p>
-            <span class="card-link">Product Build <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a href="#contact" class="card solution-card" data-prefill-problem="Product needs more engagement">
-          <span class="icon-chip teal" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20V10M18 20V4M6 20v-4"/></svg>
-          </span>
-          <div class="solution-body">
-            <div class="eyebrow" style="color: var(--teal);">Retention</div>
-            <h3>Users drop off early</h3>
-            <p>Embed game mechanics, streaks, and interactive flows that keep users active.</p>
-            <span class="card-link" style="color: var(--teal);">Interactive Tech <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-      </div>
-
-      <div class="banner-cta">
-        <div style="display: flex; flex-direction: column; gap: 0.375rem;">
-          <div class="eyebrow">Free Discovery Audit</div>
-          <h3 style="font-size: 1.375rem;">Not sure where automation gives the fastest ROI?</h3>
-          <p style="color: var(--soft); font-size: 0.95rem;">Tell us what slows your week down. We will map the first high-leverage step together.</p>
+  <!-- INTERACTIVE FAQ ACCORDION -->
+  <section id="faq" class="section">
+    <div class="wrap section-inner" style="max-inline-size: 56rem;">
+      <div class="faq-header">
+        <div class="section-head">
+          <div class="eyebrow">Questions</div>
+          <h2>How we work together.</h2>
         </div>
-        <a class="btn btn-fill" href="#contact">Talk to TechKilla</a>
+        <button type="button" class="btn btn-line btn-sm" commandfor="faq-accordion" command="--toggle-all" aria-expanded="false">
+          <span class="lbl-expand">Expand all</span>
+          <span class="lbl-collapse">Collapse all</span>
+        </button>
+      </div>
+
+      <div class="faq-list" id="faq-accordion">
+        <details class="faq-item" open>
+          <summary>How fast can TechKilla ship our first live automation?</summary>
+          <div class="faq-answer">Most core workflow integrations and AI triage agents reach staging within 2 to 3 weeks under our SKILA framework, with full production rollout and team handoff by week 6.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Do you replace our existing CRM, ERP, or databases?</summary>
+          <div class="faq-answer">No. We knit together the tools your team already relies on—such as PostgreSQL, HubSpot, Shopify, Slack, or custom internal APIs—so data syncs reliably without forcing a painful platform migration.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What happens if an external AI provider has downtime?</summary>
+          <div class="faq-answer">Every automation pipeline includes deterministic rule fallbacks, retry queues, and human approval checkpoints so core business operations keep running safely even during third-party LLM outages.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can we use TechKilla just for interactive or gamified products?</summary>
+          <div class="faq-answer">Yes. Our Experiences studio builds standalone web games, interactive product demos, streak systems, and real-time leaderboards tailored to boost user retention.</div>
+        </details>
       </div>
     </div>
   </section>
 
-  <section id="impact" class="section">
-    <div class="wrap impact-grid">
-      <div class="quote-block">
-        <div class="eyebrow">Client Impact</div>
-        <blockquote>"TechKilla didn't pitch us another bloated dashboard. They mapped our dispatch workflow first, wired our legacy tools together in three weeks, and cut manual handoffs by over 80%."</blockquote>
-        <div>
-          <div style="font-weight: 600; color: var(--fg);">Arjun Mehta</div>
-          <div class="eyebrow eyebrow-muted" style="margin-block-start: 0.2rem;">Head of Operations · FreightBridge Logistics</div>
-        </div>
-      </div>
-
-      <div class="impact-stats" aria-label="Measured delivery metrics">
-        <div class="stat-row">
-          <strong>84%</strong>
-          <span>Reduction in manual data entry</span>
-        </div>
-        <div class="stat-row">
-          <strong>3 Weeks</strong>
-          <span>From discovery scope to live system</span>
-        </div>
-        <div class="stat-row">
-          <strong>140+ hrs</strong>
-          <span>Reclaimed per team every month</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact" class="section section-alt">
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="section section-alt glow-bottom">
     <div class="wrap contact-grid">
       <div style="display: flex; flex-direction: column; gap: 1.25rem;">
         <div class="eyebrow">Start a Conversation</div>
         <h2 id="contact-heading">Have a problem worth automating?</h2>
-        <p style="color: var(--soft); font-size: 1.05rem;">Share what is slowing your team down or what product you are ready to launch.</p>
+        <p style="color: var(--soft); font-size: 1.05rem;">Share what slows your team down or what interactive product you want to ship next.</p>
 
-        <div class="eyebrow eyebrow-muted" style="padding-block-start: 0.5rem;">What happens next</div>
-        <ol class="next-steps">
-          <li><span class="eyebrow">01</span><span>We review your workflow and score priority within 24 hours.</span></li>
-          <li><span class="eyebrow">02</span><span>We schedule a focused 20-minute architecture call.</span></li>
-          <li><span class="eyebrow">03</span><span>You receive a clear SKILA roadmap, timeline, and build scope.</span></li>
+        <ol style="list-style: none; display: flex; flex-direction: column; gap: 0.875rem; padding-block-start: 0.5rem;">
+          <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">01</span><span style="color: var(--soft);">We review your workflow &amp; score priority within 24 hours.</span></li>
+          <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">02</span><span style="color: var(--soft);">We run a focused 20-minute technical discovery call.</span></li>
+          <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">03</span><span style="color: var(--soft);">You get a clear SKILA scope, timeline, and build roadmap.</span></li>
         </ol>
 
-        <p style="font-size: 0.875rem; color: var(--mut); padding-block-start: 0.5rem;">
-          Prefer direct email? Reach us at <a href="mailto:contact@techkilla.com" style="color: var(--acc); text-decoration: underline;">contact@techkilla.com</a>.
+        <p style="font-size: 0.875rem; color: var(--mut);">
+          Prefer email directly? <a href="mailto:contact@techkilla.com" style="color: var(--acc); text-decoration: underline;">contact@techkilla.com</a>
         </p>
       </div>
 
@@ -1866,7 +2252,7 @@ dialog.info-dialog::backdrop {
             <option value="Improving an existing system">Improving an existing system</option>
             <option value="Ready to build">Ready to build</option>
           </select>
-          <div id="err-stage" class="error-msg"><span role="img" aria-label="Error">!</span> Please select your current project stage.</div>
+          <div id="err-stage" class="error-msg"><span role="img" aria-label="Error">!</span> Please select your project stage.</div>
         </div>
 
         <div class="field">
@@ -1878,12 +2264,12 @@ dialog.info-dialog::backdrop {
             <option value="Need to build a product">Need to build a product</option>
             <option value="Product needs more engagement">Product needs more engagement</option>
           </select>
-          <div id="err-problem" class="error-msg"><span role="img" aria-label="Error">!</span> Please choose the closest problem area.</div>
+          <div id="err-problem" class="error-msg"><span role="img" aria-label="Error">!</span> Please select a primary focus.</div>
         </div>
 
         <div class="field full">
           <label for="f-more">Project details</label>
-          <span id="hint-more" class="field-hint">Share key tools, team size, or target launch window.</span>
+          <span id="hint-more" class="field-hint">Share tools involved, team size, or target launch window.</span>
           <textarea id="f-more" name="details" aria-describedby="hint-more" placeholder="Briefly describe what you'd like to automate or build..."></textarea>
         </div>
 
@@ -1901,7 +2287,7 @@ dialog.info-dialog::backdrop {
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div class="footer-brand">
+    <div style="display: flex; flex-direction: column; gap: 0.75rem; max-inline-size: 24rem;">
       <a class="site-logo" href="#top" aria-label="TechKilla home">
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="1" y="1" width="30" height="30" rx="7" stroke="#7FB2FF" stroke-width="2"/>
@@ -1909,16 +2295,16 @@ dialog.info-dialog::backdrop {
         </svg>
         <span class="logo-text"><b>TechKilla</b></span>
       </a>
-      <p>AI automation, custom software, and interactive systems engineered around how modern teams actually work.</p>
-      <a href="mailto:contact@techkilla.com" style="color: var(--acc); font-weight: 500; font-size: 0.925rem;">contact@techkilla.com</a>
+      <p style="font-size: 0.925rem; color: var(--mut);">AI automation, custom software, and interactive systems engineered around how modern teams work.</p>
+      <a href="mailto:contact@techkilla.com" style="color: var(--acc); font-weight: 600; font-size: 0.925rem;">contact@techkilla.com</a>
     </div>
 
     <div class="footer-col">
-      <h3>Company</h3>
-      <a href="#work">Work</a>
+      <h3>Explore</h3>
+      <a href="#playground">Interactive Lab</a>
       <a href="#method">SKILA Method</a>
-      <a href="#solutions">Solutions</a>
-      <a href="#impact">Client Impact</a>
+      <a href="#work">Case Study</a>
+      <a href="#faq">FAQ</a>
     </div>
 
     <div class="footer-col">
@@ -1950,8 +2336,8 @@ dialog.info-dialog::backdrop {
   </div>
   <div class="dialog-body">
     <p>TechKilla collects only the contact details and project context you voluntarily submit through our inquiry form.</p>
-    <p>We use this information strictly to evaluate your technical scope and respond to your request. We never sell, rent, or share client inquiry records with third-party advertisers.</p>
-    <p>To request deletion of your inquiry data at any time, email <a href="mailto:contact@techkilla.com" style="color: var(--acc); text-decoration: underline;">contact@techkilla.com</a>.</p>
+    <p>We use this data strictly to evaluate your technical scope and respond to your inquiry. We never sell or share client records with third parties.</p>
+    <p>To request deletion at any time, write to <a href="mailto:contact@techkilla.com" style="color: var(--acc); text-decoration: underline;">contact@techkilla.com</a>.</p>
   </div>
 </dialog>
 
@@ -1961,19 +2347,24 @@ dialog.info-dialog::backdrop {
     <button type="button" class="btn btn-line btn-sm" data-close-dialog>Close</button>
   </div>
   <div class="dialog-body">
-    <p>Information on this site outlines TechKilla's engineering services, methodology, and product capabilities for informational purposes.</p>
-    <p>Project timelines, deliverables, and service-level commitments are governed by signed Statements of Work agreed upon following discovery.</p>
+    <p>Content and interactive simulations on this site demonstrate TechKilla's engineering capabilities and SKILA delivery methodology.</p>
+    <p>Project timelines, deliverables, and service-level terms are governed by signed Statements of Work agreed upon following discovery.</p>
   </div>
 </dialog>
 
 <script>
-// 1. Load Popover polyfill ONLY if native Popover API is unavailable
+// Load Popover & Focusgroup polyfills ONLY when native support is missing
 if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(function () {});
 }
+if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+  import('https://unpkg.com/@microsoft/focusgroup-polyfill@latest/dist/index.js')
+    .then(function (m) { if (m && m.polyfill) m.polyfill(); })
+    .catch(function () {});
+}
 
 (function () {
-  // 2. Intrinsic Header / Responsive Navigation Measurement (No hardcoded breakpoint)
+  // 1. Intrinsic Header / Responsive Navigation Measurement
   var header = document.getElementById('site-header');
   var inner = document.getElementById('header-inner');
   var menu = document.getElementById('site-menu');
@@ -1985,15 +2376,11 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     function syncHeaderLayout(force) {
       var currentWidth = header.clientWidth;
       var currentlyWide = header.classList.contains('is-wide');
-      if (!force && !currentlyWide && currentWidth <= lastWidth) {
-        return;
-      }
+      if (!force && !currentlyWide && currentWidth <= lastWidth) return;
       lastWidth = currentWidth;
 
       var wasOpen = false;
-      try {
-        wasOpen = menu.matches(':popover-open');
-      } catch (e) {}
+      try { wasOpen = menu.matches(':popover-open'); } catch (e) {}
 
       header.classList.add('is-measuring');
       header.classList.add('is-wide');
@@ -2015,9 +2402,7 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     }
 
     if (typeof ResizeObserver !== 'undefined') {
-      var ro = new ResizeObserver(function () {
-        syncHeaderLayout(false);
-      });
+      var ro = new ResizeObserver(function () { syncHeaderLayout(false); });
       ro.observe(header);
       ro.observe(menu);
     }
@@ -2027,12 +2412,10 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     }
     syncHeaderLayout(true);
 
-    // Keep aria-expanded synchronized with popover toggle events
     menu.addEventListener('toggle', function (e) {
       menuBtn.setAttribute('aria-expanded', e.newState === 'open' ? 'true' : 'false');
     });
 
-    // Close mobile popover when tapping a hash navigation link
     menu.querySelectorAll('a[href^="#"]').forEach(function (link) {
       link.addEventListener('click', function () {
         if (!header.classList.contains('is-wide') && typeof menu.hidePopover === 'function') {
@@ -2041,12 +2424,8 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
       });
     });
 
-    // Highlight active section in navigation with aria-current="page"
     var navLinks = Array.from(menu.querySelectorAll('a[href^="#"]'));
-    var sections = navLinks
-      .map(function (a) { return document.querySelector(a.getAttribute('href')); })
-      .filter(Boolean);
-
+    var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
     if ('IntersectionObserver' in window && sections.length) {
       var activeObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
@@ -2058,17 +2437,356 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
             });
           }
         });
-      }, { rootMargin: '-30% 0px -55% 0px' });
-
+      }, { rootMargin: '-28% 0px -55% 0px' });
       sections.forEach(function (sec) { activeObserver.observe(sec); });
     }
   }
 
-  // 3. Solution card pre-fill helper -> selects matching focus area in contact form
+  // 2. Pointer Spotlight Effect on Cards (progressive enhancement)
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  // 3. Accessible Tablists (Selection follows focus + Click + Keyboard Arrow fallback + hidden="until-found")
+  document.querySelectorAll('.tablist').forEach(function (tablist) {
+    var tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    var container = tablist.parentElement;
+    var panels = tabs.map(function (t) {
+      return container.querySelector('[role="tabpanel"][aria-labelledby="' + t.id + '"]');
+    });
+
+    function selectTab(targetTab, focusTab) {
+      tabs.forEach(function (tab, i) {
+        var isSel = tab === targetTab;
+        tab.setAttribute('aria-selected', isSel ? 'true' : 'false');
+        tab.toggleAttribute('focusgroupstart', isSel);
+        var panel = panels[i];
+        if (panel) {
+          if (isSel) {
+            panel.removeAttribute('hidden');
+            panel.setAttribute('tabindex', '0');
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        }
+      });
+      targetTab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      if (focusTab) targetTab.focus();
+    }
+
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener('click', function () { selectTab(tab, false); });
+      tab.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+          var nextIdx = idx;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          e.preventDefault();
+          selectTab(tabs[nextIdx], true);
+        }
+      });
+      var panel = panels[idx];
+      if (panel) {
+        panel.addEventListener('beforematch', function () {
+          selectTab(tab, false);
+        });
+      }
+    });
+  });
+
+  // 4. Tech Stack Marquee Pause / Play Control (WCAG 2.2.2)
+  var marqueeBtn = document.getElementById('marquee-toggle');
+  var marqueeView = document.getElementById('marquee-viewport');
+  if (marqueeBtn && marqueeView) {
+    marqueeBtn.addEventListener('click', function () {
+      var paused = marqueeView.classList.toggle('is-paused');
+      marqueeBtn.textContent = paused ? 'Play ticker' : 'Pause ticker';
+    });
+  }
+
+  // 5. Interactive Live AI Scoper (Calls /api/v1/consultation/scope with resilient client fallback)
+  var scoperPresets = document.querySelectorAll('#scoper-presets .chip-btn');
+  var pgCompany = document.getElementById('pg-company');
+  var pgDomain = document.getElementById('pg-domain');
+  var pgProblem = document.getElementById('pg-problem');
+  var runScoperBtn = document.getElementById('run-scoper-btn');
+  var scoperEta = document.getElementById('scoper-eta');
+  var scoperSummary = document.getElementById('scoper-summary');
+  var scoperStack = document.getElementById('scoper-stack');
+  var scoperSteps = document.getElementById('scoper-steps');
+  var applyScopeLink = document.getElementById('apply-scope-link');
+
+  scoperPresets.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      scoperPresets.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      if (pgCompany) pgCompany.value = btn.dataset.company || '';
+      if (pgDomain) pgDomain.value = btn.dataset.domain || '';
+      if (pgProblem) pgProblem.value = btn.dataset.problem || 'Too much manual work';
+      executeScopeGeneration();
+    });
+  });
+
+  function renderScope(scope) {
+    if (!scope) return;
+    scoperEta.textContent = 'Est. ' + scope.estimatedWeeks + ' Weeks · ' + scope.projectedHourSavingsPerMonth + ' hrs/mo saved';
+    scoperSummary.textContent = scope.summary + ' (' + scope.recommendedArchitecture + ')';
+    scoperStack.innerHTML = '';
+    (scope.recommendedTechStack || []).forEach(function (tech) {
+      var s = document.createElement('span');
+      s.className = 'pill';
+      s.textContent = tech;
+      scoperStack.appendChild(s);
+    });
+    scoperSteps.innerHTML = '';
+    (scope.skilaRoadmap || []).forEach(function (item) {
+      var li = document.createElement('li');
+      li.className = 'roadmap-step';
+      var badge = document.createElement('span');
+      badge.className = 'step-badge';
+      badge.textContent = item.step;
+      var body = document.createElement('div');
+      var strong = document.createElement('strong');
+      strong.textContent = item.title + ' (' + item.duration + ')';
+      var p = document.createElement('p');
+      p.style.fontSize = '0.85rem';
+      p.style.color = 'var(--mut)';
+      p.textContent = item.description;
+      body.appendChild(strong);
+      body.appendChild(p);
+      li.appendChild(badge);
+      li.appendChild(body);
+      scoperSteps.appendChild(li);
+    });
+  }
+
+  function buildLocalFallbackScope(company, domain, problem) {
+    var map = {
+      "Too much manual work": { arch: "Autonomous AI Agent System", weeks: 6, hours: 120, stack: ["Node.js / Express", "PostgreSQL", "Redis Queue", "OpenAI / Gemini"] },
+      "Systems don't communicate": { arch: "Unified Data Integration & Webhook Mesh", weeks: 5, hours: 160, stack: ["Node.js ETL", "Redis Pub/Sub", "PostgreSQL", "Custom API Gateway"] },
+      "Need to build a product": { arch: "Cloud-Native Full-Stack Platform", weeks: 8, hours: 200, stack: ["React / Next.js", "Node.js Core API", "PostgreSQL", "Docker"] },
+      "Product needs more engagement": { arch: "Gamification Engine & Live UX Layer", weeks: 6, hours: 95, stack: ["WebSockets", "Redis Leaderboards", "Node.js API", "PlayCore SDK"] }
+    };
+    var cfg = map[problem] || map["Too much manual work"];
+    return {
+      summary: 'Tailored automated strategy for ' + company + ' to solve "' + problem + '" in ' + domain + '.',
+      recommendedArchitecture: cfg.arch,
+      recommendedTechStack: cfg.stack,
+      estimatedWeeks: cfg.weeks,
+      projectedHourSavingsPerMonth: cfg.hours,
+      skilaRoadmap: [
+        { step: 'S', title: 'Scope', duration: 'Week 1', description: 'Audit bottlenecks and compliance in ' + domain + '.' },
+        { step: 'K', title: 'Knit', duration: 'Weeks 2-3', description: 'Unify disconnected APIs and webhooks into one reliable layer.' },
+        { step: 'I', title: 'Implement', duration: 'Weeks 4-' + (cfg.weeks - 1), description: 'Ship custom AI agents, tested logic, and operator dashboards.' },
+        { step: 'L', title: 'Launch', duration: 'Week ' + cfg.weeks, description: 'Zero-downtime rollout with telemetry and alerts.' },
+        { step: 'A', title: 'Accelerate', duration: 'Ongoing', description: 'Measure ROI and continuously tune workflows.' }
+      ]
+    };
+  }
+
+  async function executeScopeGeneration() {
+    if (!runScoperBtn) return;
+    var company = (pgCompany && pgCompany.value.trim()) || 'Your Business';
+    var domain = (pgDomain && pgDomain.value.trim()) || 'Operations';
+    var problem = (pgProblem && pgProblem.value) || 'Too much manual work';
+
+    runScoperBtn.disabled = true;
+    runScoperBtn.textContent = 'Generating Blueprint…';
+
+    try {
+      var res = await fetch('/api/v1/consultation/scope', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          clientName: 'Interactive Lab User',
+          email: 'preview@techkilla.com',
+          companyName: company,
+          domain: domain,
+          problem: problem,
+          stage: 'Ready to build'
+        })
+      });
+      var data = await res.json();
+      if (res.ok && data.success && data.scope) {
+        renderScope(data.scope);
+      } else {
+        throw new Error('Fallback');
+      }
+    } catch (e) {
+      renderScope(buildLocalFallbackScope(company, domain, problem));
+    } finally {
+      runScoperBtn.disabled = false;
+      runScoperBtn.textContent = 'Generate Live SKILA Blueprint';
+    }
+  }
+
+  if (runScoperBtn) {
+    runScoperBtn.addEventListener('click', executeScopeGeneration);
+  }
+
+  if (applyScopeLink) {
+    applyScopeLink.addEventListener('click', function () {
+      var fComp = document.getElementById('f-company');
+      var fProb = document.getElementById('f-problem');
+      var fMore = document.getElementById('f-more');
+      if (fComp && pgCompany) fComp.value = pgCompany.value.trim();
+      if (fProb && pgProblem) {
+        fProb.value = pgProblem.value;
+        fProb.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (fMore && scoperSummary) fMore.value = 'Interested in: ' + scoperSummary.textContent;
+    });
+  }
+
+  // 6. Interactive AI Triage Simulator (Calls /api/v1/automation/simulate with clean fallback)
+  var triagePresets = document.querySelectorAll('#triage-presets .chip-btn');
+  var triageInput = document.getElementById('triage-input');
+  var runTriageBtn = document.getElementById('run-triage-btn');
+  var triageLatency = document.getElementById('triage-latency');
+  var triageJson = document.getElementById('triage-json');
+  var triageKeywords = document.getElementById('triage-keywords');
+
+  triagePresets.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      triagePresets.forEach(function (b) { b.classList.remove('is-active'); });
+      btn.classList.add('is-active');
+      if (triageInput) triageInput.value = btn.dataset.text || '';
+      executeTriageSimulation();
+    });
+  });
+
+  function renderTriage(result, ms) {
+    if (!result) return;
+    triageLatency.textContent = 'Processed in ' + (ms || 2) + 'ms';
+    triageJson.textContent = JSON.stringify({
+      category: result.category,
+      priority: result.priority,
+      sentiment: result.sentiment,
+      recommendedNextStep: result.recommendedNextStep,
+      confidenceScore: result.confidenceScore
+    }, null, 2);
+    triageKeywords.innerHTML = '';
+    (result.detectedKeywords || []).forEach(function (kw) {
+      var span = document.createElement('span');
+      span.className = 'pill';
+      span.textContent = kw;
+      triageKeywords.appendChild(span);
+    });
+  }
+
+  async function executeTriageSimulation() {
+    if (!runTriageBtn || !triageInput) return;
+    var text = triageInput.value.trim() || 'Need help automating API sync.';
+    var t0 = performance.now();
+    runTriageBtn.disabled = true;
+    runTriageBtn.textContent = 'Analyzing…';
+
+    try {
+      var res = await fetch('/api/v1/automation/simulate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ workflowType: 'document_triage', payload: { text: text } })
+      });
+      var data = await res.json();
+      if (res.ok && data.success && data.result) {
+        renderTriage(data.result, data.executionTimeMs || Math.round(performance.now() - t0));
+      } else {
+        throw new Error('Fallback');
+      }
+    } catch (e) {
+      var low = text.toLowerCase();
+      var urgent = /urgent|down|crash|broken/.test(low);
+      var quote = /pricing|budget|quote|invoice/.test(low);
+      var tech = /api|database|integrate|webhook|automate/.test(low);
+      var cat = urgent ? 'System Incident' : (quote ? 'Commercial / Proposal Request' : (tech ? 'Technical Architecture' : 'General Inquiry'));
+      var prio = urgent ? 'Urgent' : (quote || tech ? 'High' : 'Normal');
+      var kws = Array.from(new Set(low.replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(function (w) { return w.length > 4; }))).slice(0, 6);
+      renderTriage({
+        category: cat,
+        priority: prio,
+        sentiment: urgent ? 'Negative / Distressed' : 'Neutral / Inquisitive',
+        recommendedNextStep: urgent ? 'Immediate On-call Routing' : 'Schedule Discovery Call',
+        confidenceScore: 0.94,
+        detectedKeywords: kws
+      }, Math.max(1, Math.round(performance.now() - t0)));
+    } finally {
+      runTriageBtn.disabled = false;
+      runTriageBtn.textContent = 'Run AI Triage Engine';
+    }
+  }
+
+  if (runTriageBtn) {
+    runTriageBtn.addEventListener('click', executeTriageSimulation);
+  }
+
+  // 7. Interactive Case Study Before / After Switcher
+  var btnBefore = document.getElementById('btn-case-before');
+  var btnAfter = document.getElementById('btn-case-after');
+  var caseNarr = document.getElementById('case-narrative');
+  var m1 = document.getElementById('case-m1'), m1Sub = document.getElementById('case-m1-sub');
+  var m2 = document.getElementById('case-m2'), m2Sub = document.getElementById('case-m2-sub');
+  var m3 = document.getElementById('case-m3'), m3Sub = document.getElementById('case-m3-sub');
+
+  function setCaseView(mode) {
+    var isAfter = mode === 'after';
+    btnBefore.setAttribute('aria-pressed', isAfter ? 'false' : 'true');
+    btnAfter.setAttribute('aria-pressed', isAfter ? 'true' : 'false');
+    if (isAfter) {
+      caseNarr.textContent = 'Deployed an automated document-parsing agent, Node.js webhook sync mesh, and exception dashboard tying CRM, warehouse ERP, and Slack alerts together—cutting manual entry by 84%.';
+      m1.textContent = '6 hrs / wk'; m1.style.color = 'var(--ok)'; m1Sub.textContent = 'Down from 38+ hrs/wk (-84%)';
+      m2.textContent = '< 90 sec'; m2.style.color = 'var(--acc)'; m2Sub.textContent = 'Automated end-to-end routing';
+      m3.textContent = '140+ hrs'; m3.style.color = 'var(--teal)'; m3Sub.textContent = 'Reclaimed per team monthly';
+    } else {
+      caseNarr.textContent = 'Carrier manifests and purchase orders arrived across six disconnected spreadsheets and email threads, forcing ops leads to reconcile every shipment manually.';
+      m1.textContent = '38+ hrs / wk'; m1.style.color = 'var(--err)'; m1Sub.textContent = 'Spent copying between spreadsheets';
+      m2.textContent = '18 hours'; m2.style.color = 'var(--warn)'; m2Sub.textContent = 'Average approval & dispatch delay';
+      m3.textContent = '0 hrs'; m3.style.color = 'var(--mut)'; m3Sub.textContent = 'Frequent manual reconciliation errors';
+    }
+  }
+  if (btnBefore && btnAfter) {
+    btnBefore.addEventListener('click', function () { setCaseView('before'); });
+    btnAfter.addEventListener('click', function () { setCaseView('after'); });
+  }
+
+  // 8. FAQ Expand/Collapse All + Exclusive Fallback
+  var faqAccordion = document.getElementById('faq-accordion');
+  var toggleAllBtn = document.querySelector('[command="--toggle-all"]');
+  if (faqAccordion && toggleAllBtn) {
+    function syncToggleAll() {
+      var items = faqAccordion.querySelectorAll(':scope > details');
+      var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
+      toggleAllBtn.setAttribute('aria-expanded', allOpen ? 'true' : 'false');
+    }
+    function runToggleAll() {
+      var expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
+      faqAccordion.querySelectorAll(':scope > details').forEach(function (d) { d.open = expand; });
+      syncToggleAll();
+    }
+    if (Object.hasOwn(HTMLButtonElement.prototype, 'commandForElement')) {
+      faqAccordion.addEventListener('command', function (e) {
+        if (e.command === '--toggle-all') runToggleAll();
+      });
+    } else {
+      toggleAllBtn.addEventListener('click', runToggleAll);
+    }
+    faqAccordion.addEventListener('toggle', syncToggleAll, true);
+    syncToggleAll();
+  }
+
+  // 9. Pre-fill contact focus dropdown when clicking capability / product links
   var problemSelect = document.getElementById('f-problem');
-  document.querySelectorAll('[data-prefill-problem]').forEach(function (card) {
-    card.addEventListener('click', function () {
-      var val = card.getAttribute('data-prefill-problem');
+  document.querySelectorAll('[data-prefill-problem]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var val = el.getAttribute('data-prefill-problem');
       if (problemSelect && val) {
         problemSelect.value = val;
         problemSelect.dispatchEvent(new Event('change', { bubbles: true }));
@@ -2076,28 +2794,21 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     });
   });
 
-  // 4. Native Legal Modals (<dialog>)
+  // 10. Native Legal Modals
   var privacyDialog = document.getElementById('privacy-dialog');
   var termsDialog = document.getElementById('terms-dialog');
   var openPrivacy = document.getElementById('open-privacy');
   var openTerms = document.getElementById('open-terms');
-
-  if (openPrivacy && privacyDialog) {
-    openPrivacy.addEventListener('click', function () { privacyDialog.showModal(); });
-  }
-  if (openTerms && termsDialog) {
-    openTerms.addEventListener('click', function () { termsDialog.showModal(); });
-  }
+  if (openPrivacy && privacyDialog) openPrivacy.addEventListener('click', function () { privacyDialog.showModal(); });
+  if (openTerms && termsDialog) openTerms.addEventListener('click', function () { termsDialog.showModal(); });
   document.querySelectorAll('dialog.info-dialog').forEach(function (dlg) {
     dlg.querySelectorAll('[data-close-dialog]').forEach(function (btn) {
       btn.addEventListener('click', function () { dlg.close(); });
     });
-    dlg.addEventListener('click', function (e) {
-      if (e.target === dlg) dlg.close();
-    });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   });
 
-  // 5. Accessible Form Validation (:user-invalid + ARIA + Fallback + Live Region)
+  // 11. Accessible Form Validation + Submission
   var form = document.getElementById('contact-form');
   var msg = document.getElementById('msg');
   var submitBtn = document.getElementById('submit-btn');
@@ -2120,9 +2831,7 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   function linkError(el, shown) {
     var errorId = el.dataset.error;
     if (!errorId) return;
-    var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) {
-      return id && id !== errorId;
-    });
+    var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) { return id && id !== errorId; });
     if (shown) ids.push(errorId);
     if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
     else el.removeAttribute('aria-describedby');
@@ -2131,9 +2840,7 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   function spokenText(node) {
     var copy = node.cloneNode(true);
     copy.querySelectorAll('[aria-hidden="true"]').forEach(function (n) { n.remove(); });
-    copy.querySelectorAll('[role="img"][aria-label]').forEach(function (n) {
-      n.replaceWith(n.getAttribute('aria-label') + ': ');
-    });
+    copy.querySelectorAll('[role="img"][aria-label]').forEach(function (n) { n.replaceWith(n.getAttribute('aria-label') + ': '); });
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
 
@@ -2144,14 +2851,11 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     clearTimeout(announceTimer);
     announcer.textContent = '';
     announcedField = el;
-    announceTimer = setTimeout(function () {
-      announcer.textContent = label + spokenText(error);
-    }, 500);
+    announceTimer = setTimeout(function () { announcer.textContent = label + spokenText(error); }, 500);
   }
 
   function isFieldUserInvalid(el) {
-    if (supportsUserInvalid) return el.matches(':user-invalid');
-    return el.classList.contains('user-invalid-fallback');
+    return supportsUserInvalid ? el.matches(':user-invalid') : el.classList.contains('user-invalid-fallback');
   }
 
   function syncAria(el, announce) {
@@ -2177,45 +2881,32 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     }
   }
 
-  form.querySelectorAll('input, select, textarea').forEach(function (el) {
-    syncAria(el, false);
-  });
+  form.querySelectorAll('input, select, textarea').forEach(function (el) { syncAria(el, false); });
 
   if (!supportsUserInvalid) {
-    var updateFallback = function (input) {
-      var valid = input.validity.valid;
-      input.classList.toggle('user-invalid-fallback', !valid);
-    };
+    var updateFallback = function (input) { input.classList.toggle('user-invalid-fallback', !input.validity.valid); };
     form.addEventListener('blur', function (e) {
-      var t = e.target;
-      if (!t.checkValidity) return;
+      var t = e.target; if (!t.checkValidity) return;
       var st = dirtyMap.get(t) || { hasInteracted: false, hasBlurred: false };
-      st.hasBlurred = true;
-      dirtyMap.set(t, st);
+      st.hasBlurred = true; dirtyMap.set(t, st);
       if (st.hasInteracted) updateFallback(t);
     }, true);
     form.addEventListener('input', function (e) {
-      var t = e.target;
-      if (!t.checkValidity) return;
+      var t = e.target; if (!t.checkValidity) return;
       var st = dirtyMap.get(t) || { hasInteracted: false, hasBlurred: false };
-      st.hasInteracted = true;
-      dirtyMap.set(t, st);
+      st.hasInteracted = true; dirtyMap.set(t, st);
       if (st.hasBlurred) updateFallback(t);
     });
     form.addEventListener('change', function (e) {
-      var t = e.target;
-      if (!t.checkValidity) return;
+      var t = e.target; if (!t.checkValidity) return;
       var st = dirtyMap.get(t) || { hasInteracted: false, hasBlurred: false };
-      st.hasInteracted = true;
-      dirtyMap.set(t, st);
+      st.hasInteracted = true; dirtyMap.set(t, st);
       updateFallback(t);
     });
   }
 
   form.addEventListener('blur', function (e) { syncAria(e.target, true); }, true);
-  form.addEventListener('input', function (e) {
-    if (e.target.hasAttribute('aria-invalid')) syncAria(e.target, false);
-  });
+  form.addEventListener('input', function (e) { if (e.target.hasAttribute('aria-invalid')) syncAria(e.target, false); });
   form.addEventListener('change', function (e) { syncAria(e.target, true); }, true);
   form.addEventListener('invalid', function (e) {
     if (!supportsUserInvalid) e.target.classList.add('user-invalid-fallback');
@@ -2232,7 +2923,6 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     });
   });
 
-  // 6. Contact Form Submission (No offline developer toast; clean mailto fallback if API unreachable)
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
     msg.className = 'form-status';
@@ -2240,7 +2930,6 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
 
     var controls = Array.from(form.querySelectorAll('input, select, textarea'));
     var firstInvalid = null;
-
     controls.forEach(function (el) {
       if (!el.checkValidity()) {
         if (!supportsUserInvalid) el.classList.add('user-invalid-fallback');
@@ -2248,11 +2937,7 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
         if (!firstInvalid) firstInvalid = el;
       }
     });
-
-    if (firstInvalid) {
-      firstInvalid.focus();
-      return;
-    }
+    if (firstInvalid) { firstInvalid.focus(); return; }
 
     var payload = {
       name: document.getElementById('f-name').value.trim(),
@@ -2272,7 +2957,6 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       });
-
       var data = await res.json();
       if (res.ok && data.success) {
         form.reset();
@@ -2283,14 +2967,7 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
       }
     } catch (err) {
       var subject = encodeURIComponent('TechKilla Inquiry: ' + payload.problem);
-      var body = encodeURIComponent(
-        'Name: ' + payload.name + '\n' +
-        'Email: ' + payload.email + '\n' +
-        'Company: ' + (payload.company || 'N/A') + '\n' +
-        'Stage: ' + payload.stage + '\n' +
-        'Focus: ' + payload.problem + '\n\n' +
-        (payload.details || '')
-      );
+      var body = encodeURIComponent('Name: ' + payload.name + '\nEmail: ' + payload.email + '\nCompany: ' + (payload.company || 'N/A') + '\nStage: ' + payload.stage + '\nFocus: ' + payload.problem + '\n\n' + (payload.details || ''));
       msg.className = 'form-status is-info';
       msg.innerHTML = 'Thanks, ' + payload.name.replace(/[<>&"']/g, '') + '. Our live desk is temporarily busy — <a href="mailto:contact@techkilla.com?subject=' + subject + '&body=' + body + '">click here to send via email</a> or write directly to contact@techkilla.com.';
     } finally {
