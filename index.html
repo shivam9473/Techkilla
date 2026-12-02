@@ -955,6 +955,66 @@ img, svg {
   color: var(--violet);
 }
 
+.icon-chip.amber {
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--warn);
+}
+
+.card-world {
+  cursor: pointer;
+}
+
+.card-world:hover {
+  transform: translateY(-3px);
+}
+
+.card-world-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-world-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.card-actions {
+  position: relative;
+  z-index: 2;
+  margin-block-start: auto;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid rgba(35, 44, 68, 0.65);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-actions .card-link {
+  margin-block-start: 0;
+  padding-block-start: 0;
+}
+
+.card-detail-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--soft);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 15, 0.65);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.card-detail-pill:hover {
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+
 .card-link {
   margin-block-start: auto;
   padding-block-start: 0.5rem;
@@ -968,8 +1028,14 @@ img, svg {
 
 .grid-2 {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .grid-3 {
@@ -1832,6 +1898,8 @@ dialog.info-dialog::backdrop {
                       <button type="button" class="chip-btn is-active" data-company="FreightBridge Ops" data-domain="Logistics" data-problem="Too much manual work" data-stage="Ready to build">Logistics Automation</button>
                       <button type="button" class="chip-btn" data-company="NextGen Commerce" data-domain="E-Commerce" data-problem="Systems don't communicate" data-stage="Improving an existing system">ERP &amp; CRM Sync</button>
                       <button type="button" class="chip-btn" data-company="QuestLearn App" data-domain="EdTech" data-problem="Product needs more engagement" data-stage="Ready to build">Gamified App</button>
+                      <button type="button" class="chip-btn" data-company="NorthStar Retail" data-domain="Analytics" data-problem="Data Analytics, Snowflake &amp; Excel BI" data-stage="Improving an existing system">Snowflake &amp; Excel BI</button>
+                      <button type="button" class="chip-btn" data-company="MediCare Desk" data-domain="Healthcare" data-problem="IT Support &amp; 24/7 Call Operations" data-stage="Ready to build">IT &amp; Call Support</button>
                     </div>
                   </div>
 
@@ -1850,6 +1918,8 @@ dialog.info-dialog::backdrop {
                       <option value="Systems don't communicate">Systems don't communicate</option>
                       <option value="Need to build a product">Need to build a product</option>
                       <option value="Product needs more engagement">Product needs more engagement</option>
+                      <option value="Data Analytics, Snowflake &amp; Excel BI">Data Analytics, Snowflake &amp; Excel BI</option>
+                      <option value="IT Support &amp; 24/7 Call Operations">IT Support &amp; 24/7 Call Operations</option>
                     </select>
                   </div>
 
@@ -2049,17 +2119,17 @@ dialog.info-dialog::backdrop {
     <div class="wrap section-inner">
       <div class="section-head">
         <div class="eyebrow">Capabilities</div>
-        <h2>Two worlds. One engineering studio.</h2>
-        <p>One removes manual drag across your business infrastructure. The other builds interactive products customers come back to daily.</p>
+        <h2>Four worlds. One engineering studio.</h2>
+        <p>Tap any capability card to view its dedicated architecture showcase, stack &amp; visuals — or jump straight to scoping below.</p>
       </div>
 
       <div class="grid-2">
-        <article class="card">
+        <article class="card card-world">
           <span class="icon-chip" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
           </span>
           <div class="eyebrow">World 01 · Systems</div>
-          <h3>AI &amp; Automation</h3>
+          <h3><a class="card-world-link" href="./service.html?service=ai-automation">AI &amp; Automation</a></h3>
           <ul class="bullet-list">
             <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Autonomous document triage, lead scoring &amp; support agents.</span></li>
             <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Self-healing API pipelines syncing CRM, billing &amp; ERP.</span></li>
@@ -2072,15 +2142,18 @@ dialog.info-dialog::backdrop {
             <li class="pill">API Integrations</li>
             <li class="pill">Custom Software</li>
           </ul>
-          <a class="card-link" href="#contact" data-prefill-problem="Too much manual work">Scope an AI system <span aria-hidden="true">→</span></a>
+          <div class="card-actions">
+            <a class="card-link" href="#contact" data-prefill-problem="Too much manual work">Scope an AI system <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="./service.html?service=ai-automation">Details &amp; visual</a>
+          </div>
         </article>
 
-        <article class="card">
+        <article class="card card-world">
           <span class="icon-chip teal" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </span>
           <div class="eyebrow" style="color: var(--teal);">World 02 · Experiences</div>
-          <h3>Gaming &amp; Interactive</h3>
+          <h3><a class="card-world-link" href="./service.html?service=gaming-interactive">Gaming &amp; Interactive</a></h3>
           <ul class="bullet-list">
             <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Smooth browser &amp; mobile games built for high concurrency.</span></li>
             <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--teal)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Live leaderboards, daily streaks &amp; reward retention loops.</span></li>
@@ -2093,7 +2166,58 @@ dialog.info-dialog::backdrop {
             <li class="pill">Engagement Loops</li>
             <li class="pill">Real-Time UI</li>
           </ul>
-          <a class="card-link" style="color: var(--teal);" href="#contact" data-prefill-problem="Product needs more engagement">Build an interactive experience <span aria-hidden="true">→</span></a>
+          <div class="card-actions">
+            <a class="card-link" style="color: var(--teal);" href="#contact" data-prefill-problem="Product needs more engagement">Build an interactive experience <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="./service.html?service=gaming-interactive">Details &amp; visual</a>
+          </div>
+        </article>
+
+        <article class="card card-world">
+          <span class="icon-chip amber" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m5 4V8m5 8v-6"/></svg>
+          </span>
+          <div class="eyebrow" style="color: var(--warn);">World 03 · Data &amp; Analytics</div>
+          <h3><a class="card-world-link" href="./service.html?service=data-analytics">Data Analytics, Snowflake &amp; Excel BI</a></h3>
+          <ul class="bullet-list">
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Snowflake cloud data warehousing, Snowpipe ingestion &amp; schema design.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>High-speed SQL pipelines, query tuning &amp; executive KPI dashboards.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--warn)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>Automated Excel models, Power Query, VBA &amp; multi-source reporting.</span></li>
+          </ul>
+          <ul class="pills">
+            <li class="pill">Snowflake</li>
+            <li class="pill">SQL Pipelines</li>
+            <li class="pill">Excel &amp; VBA</li>
+            <li class="pill">Power Query</li>
+            <li class="pill">BI Dashboards</li>
+          </ul>
+          <div class="card-actions">
+            <a class="card-link" style="color: var(--warn);" href="#contact" data-prefill-problem="Data Analytics, Snowflake &amp; Excel BI">Scope data analytics <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="./service.html?service=data-analytics">Details &amp; visual</a>
+          </div>
+        </article>
+
+        <article class="card card-world">
+          <span class="icon-chip violet" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0 1 18 0v6"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+          </span>
+          <div class="eyebrow" style="color: var(--violet);">World 04 · Operations</div>
+          <h3><a class="card-world-link" href="./service.html?service=it-call-support">IT Support &amp; 24/7 Call Center</a></h3>
+          <ul class="bullet-list">
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--violet)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>24/7 inbound &amp; outbound voice call support, IVR routing &amp; QA.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--violet)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>L1–L3 managed IT helpdesk for cloud servers, networks &amp; endpoints.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="var(--violet)" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span>SLA-driven ticketing, live CRM escalation &amp; incident resolution.</span></li>
+          </ul>
+          <ul class="pills">
+            <li class="pill">24/7 Call Support</li>
+            <li class="pill">L1–L3 IT Helpdesk</li>
+            <li class="pill">Cloud &amp; Network Ops</li>
+            <li class="pill">SLA Ticketing</li>
+            <li class="pill">Voice &amp; CRM Desk</li>
+          </ul>
+          <div class="card-actions">
+            <a class="card-link" style="color: var(--violet);" href="#contact" data-prefill-problem="IT Support &amp; 24/7 Call Operations">Book IT &amp; call support <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="./service.html?service=it-call-support">Details &amp; visual</a>
+          </div>
         </article>
       </div>
     </div>
@@ -2263,6 +2387,8 @@ dialog.info-dialog::backdrop {
             <option value="Systems don't communicate">Systems don't communicate</option>
             <option value="Need to build a product">Need to build a product</option>
             <option value="Product needs more engagement">Product needs more engagement</option>
+            <option value="Data Analytics, Snowflake &amp; Excel BI">Data Analytics, Snowflake &amp; Excel BI</option>
+            <option value="IT Support &amp; 24/7 Call Operations">IT Support &amp; 24/7 Call Operations</option>
           </select>
           <div id="err-problem" class="error-msg"><span role="img" aria-label="Error">!</span> Please select a primary focus.</div>
         </div>
@@ -2309,10 +2435,10 @@ dialog.info-dialog::backdrop {
 
     <div class="footer-col">
       <h3>Capabilities</h3>
-      <a href="#capabilities">AI &amp; Automation</a>
-      <a href="#capabilities">System Integrations</a>
-      <a href="#capabilities">Custom Software</a>
-      <a href="#capabilities">Gaming &amp; Interactive</a>
+      <a href="./service.html?service=ai-automation">AI &amp; Automation</a>
+      <a href="./service.html?service=gaming-interactive">Gaming &amp; Interactive</a>
+      <a href="./service.html?service=data-analytics">Data Analytics &amp; Snowflake</a>
+      <a href="./service.html?service=it-call-support">IT Support &amp; Call Center</a>
     </div>
 
     <div class="footer-col">
@@ -2574,7 +2700,9 @@ if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
       "Too much manual work": { arch: "Autonomous AI Agent System", weeks: 6, hours: 120, stack: ["Node.js / Express", "PostgreSQL", "Redis Queue", "OpenAI / Gemini"] },
       "Systems don't communicate": { arch: "Unified Data Integration & Webhook Mesh", weeks: 5, hours: 160, stack: ["Node.js ETL", "Redis Pub/Sub", "PostgreSQL", "Custom API Gateway"] },
       "Need to build a product": { arch: "Cloud-Native Full-Stack Platform", weeks: 8, hours: 200, stack: ["React / Next.js", "Node.js Core API", "PostgreSQL", "Docker"] },
-      "Product needs more engagement": { arch: "Gamification Engine & Live UX Layer", weeks: 6, hours: 95, stack: ["WebSockets", "Redis Leaderboards", "Node.js API", "PlayCore SDK"] }
+      "Product needs more engagement": { arch: "Gamification Engine & Live UX Layer", weeks: 6, hours: 95, stack: ["WebSockets", "Redis Leaderboards", "Node.js API", "PlayCore SDK"] },
+      "Data Analytics, Snowflake & Excel BI": { arch: "Snowflake Warehouse, SQL Models & Automated Excel BI", weeks: 5, hours: 140, stack: ["Snowflake", "SQL / dbt", "Excel Power Query & VBA", "Power BI"] },
+      "IT Support & 24/7 Call Operations": { arch: "24/7 Omnichannel Call Center & L1-L3 Managed IT Desk", weeks: 3, hours: 180, stack: ["Cloud PBX / VoIP", "SLA Ticketing", "CRM Integration", "24/7 NOC Monitoring"] }
     };
     var cfg = map[problem] || map["Too much manual work"];
     return {
@@ -2782,17 +2910,30 @@ if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
     syncToggleAll();
   }
 
-  // 9. Pre-fill contact focus dropdown when clicking capability / product links
+  // 9. Pre-fill contact focus dropdown when clicking capability / product links or arriving via ?focus=
   var problemSelect = document.getElementById('f-problem');
+  function applyContactFocus(val) {
+    if (!problemSelect || !val) return;
+    problemSelect.value = val;
+    problemSelect.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
   document.querySelectorAll('[data-prefill-problem]').forEach(function (el) {
     el.addEventListener('click', function () {
-      var val = el.getAttribute('data-prefill-problem');
-      if (problemSelect && val) {
-        problemSelect.value = val;
-        problemSelect.dispatchEvent(new Event('change', { bubbles: true }));
-      }
+      applyContactFocus(el.getAttribute('data-prefill-problem'));
     });
   });
+
+  var urlFocus = new URLSearchParams(window.location.search).get('focus');
+  if (urlFocus && problemSelect) {
+    applyContactFocus(urlFocus);
+    var contactSection = document.getElementById('contact');
+    if (contactSection && (window.location.hash === '#contact' || urlFocus)) {
+      setTimeout(function () {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+  }
 
   // 10. Native Legal Modals
   var privacyDialog = document.getElementById('privacy-dialog');

@@ -1,9 +1,22 @@
+const { logEvent } = require('../utils/logger');
+
 function errorHandler(err, req, res, next) {
   const statusCode = err.statusCode || 500;
   const message = err.message || 'Internal Server Error';
   const requestId = req.id || 'N/A';
 
-  console.error(`[Error] [ReqID: ${requestId}] ${message}`);
+  logEvent({
+    level: statusCode >= 500 ? 'ERROR' : 'WARNING',
+    traceId: requestId,
+    step: 'error_handler',
+    meta: {
+      status: statusCode,
+      code: err.code || 'SERVER_ERROR',
+      path: req.originalUrl,
+    },
+    message,
+  });
+
   if (err.stack && process.env.NODE_ENV !== 'production') {
     console.error(err.stack);
   }

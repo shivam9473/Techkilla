@@ -22,12 +22,14 @@ RUN apk add --no-cache dumb-init
 ENV NODE_ENV=production
 ENV PORT=5000
 
-# Copy production dependencies, backend source, and landing page
+# Copy production dependencies, backend source, landing & service pages, and visual assets
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY backend/package*.json ./
 COPY backend/src/ ./src/
 COPY backend/data/ ./data/
 COPY index.html ./public/index.html
+COPY service.html ./public/service.html
+COPY assets/ ./public/assets/
 
 # Set ownership to unprivileged node user
 RUN chown -R node:node /app

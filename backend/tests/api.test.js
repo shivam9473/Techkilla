@@ -145,6 +145,45 @@ describe('TechKilla Backend API Test Suite', () => {
       },
     });
     assert.equal(apiKeyStatsRes.status, 200);
+
+    // 5d. Access aggregated SuperAdmin overview & users without password hashes
+    const overviewRes = await fetch(`${baseUrl}/api/v1/admin/overview`, {
+      headers: {
+        'X-Api-Key': config.adminApiKey,
+      },
+    });
+    assert.equal(overviewRes.status, 200);
+    const overviewData = await overviewRes.json();
+    assert.equal(overviewData.success, true);
+    assert.ok(overviewData.data.counts.inquiries >= 1);
+    assert.ok(Array.isArray(overviewData.data.adminUsers));
+    assert.equal(overviewData.data.adminUsers[0].password_hash, undefined);
+
+    // 5e. Verify dedicated CRM/user list endpoints and inquiry PATCH
+    const [usersRes, consultRes, subRes, wfRes] = await Promise.all([
+      fetch(`${baseUrl}/api/v1/admin/users`, { headers: { 'X-Api-Key': config.adminApiKey } }),
+      fetch(`${baseUrl}/api/v1/admin/consultations`, { headers: { 'X-Api-Key': config.adminApiKey } }),
+      fetch(`${baseUrl}/api/v1/admin/subscribers`, { headers: { 'X-Api-Key': config.adminApiKey } }),
+      fetch(`${baseUrl}/api/v1/admin/workflows`, { headers: { 'X-Api-Key': config.adminApiKey } }),
+    ]);
+    assert.equal(usersRes.status, 200);
+    assert.equal(consultRes.status, 200);
+    assert.equal(subRes.status, 200);
+    assert.equal(wfRes.status, 200);
+
+    const inqList = overviewData.data.inquiries;
+    assert.ok(inqList.length >= 1);
+    const patchRes = await fetch(`${baseUrl}/api/v1/inquiries/${inqList[0].id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Api-Key': config.adminApiKey,
+      },
+      body: JSON.stringify({ status: 'QUALIFIED', notes: 'Verified in test' }),
+    });
+    assert.equal(patchRes.status, 200);
+    const patchData = await patchRes.json();
+    assert.equal(patchData.data.status, 'QUALIFIED');
   });
 
   test('6. POST /api/v1/newsletter/subscribe should store subscriber', async () => {
@@ -170,10 +209,66 @@ describe('TechKilla Backend API Test Suite', () => {
     assert.equal(html.includes('[Role, Company]'), false);
     assert.equal(html.includes('YOUR_FORM_ID'), false);
     assert.equal(html.includes('npm start'), false);
+    assert.equal(html.includes('Snowflake'), true);
+    assert.equal(html.includes('24/7 Call Support'), true);
   });
 
   test('8. GET /backend/src/config/index.js should return 403 Forbidden', async () => {
     const res = await fetch(`${baseUrl}/backend/src/config/index.js`);
     assert.equal(res.status, 403);
+  });
+
+  test('9. GET /services/:slug and /assets/services/:img should serve dedicated pages and showcase visuals', async () => {
+    const slugs = [
+      'ai-automation',
+      'gaming-interactive',
+      'data-analytics',
+      'it-call-support',
+    ];
+    for (const slug of slugs) {
+      const pageRes = await fetch(`${baseUrl}/services/${slug}`);
+      assert.equal(pageRes.status, 200);
+      const html = await pageRes.text();
+      assert.ok(html.includes('Contact Team'));
+
+      const staticPageRes = await fetch(`${baseUrl}/service.html?service=${slug}`);
+      assert.equal(staticPageRes.status, 200);
+
+      const imgRes = await fetch(`${baseUrl}/assets/services/${slug}.jpg`);
+      assert.equal(imgRes.status, 200);
+    }
+
+    // Also verify new focus values work cleanly in AI Scoper & Inquiry routes
+    const scopeRes = await fetch(`${baseUrl}/api/v1/consultation/scope`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        clientName: 'Ananya Rao',
+        email: 'ananya@dataops.io',
+        companyName: 'DataOps Ltd',
+        domain: 'Analytics',
+        problem: 'Data Analytics, Snowflake & Excel BI',
+        stage: 'Ready to build',
+      }),
+    });
+    assert.equal(scopeRes.status, 201);
+    const scopeData = await scopeRes.json();
+    assert.ok(scopeData.scope.recommendedTechStack.includes('Snowflake'));
+
+    const inqRes = await fetch(`${baseUrl}/api/v1/inquiries`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Vikram Singh',
+        email: 'vikram@opsdesk.io',
+        company: 'OpsDesk',
+        stage: 'Ready to build',
+        problem: 'IT Support & 24/7 Call Operations',
+        details: 'Need 24/7 inbound call support and L1-L3 IT helpdesk operations.',
+      }),
+    });
+    assert.equal(inqRes.status, 201);
+    const inqData = await inqRes.json();
+    assert.equal(inqData.priority, 'HIGH');
   });
 });

@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechKilla | Service Architecture &amp; Capabilities</title>
+<meta name="description" content="Explore detailed architecture, visual showcase, deliverables, and consultation scoping for TechKilla services.">
+<meta name="theme-color" content="#07090F">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='%2307090F' stroke='%237FB2FF' stroke-width='2'/%3E%3Cpath d='M9 10h14M16 10v13' stroke='%237FB2FF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #07090F;
+  --bg-2: #0C101B;
+  --panel: #111625;
+  --panel-2: #171E33;
+  --line: #232C44;
+  --line-strong: #596787;
+  --fg: #F4F6FB;
+  --soft: #C6CEE0;
+  --mut: #9AA5BD;
+  --acc: #7FB2FF;
+  --acc-bright: #A8CAFF;
+  --acc-tint: rgba(127, 178, 255, 0.14);
+  --teal: #5EEAD4;
+  --teal-tint: rgba(94, 234, 212, 0.12);
+  --violet: #A78BFA;
+  --violet-tint: rgba(167, 139, 250, 0.14);
+  --amber: #FBBF24;
+  --amber-tint: rgba(251, 191, 36, 0.14);
+  --accent-current: var(--acc);
+  --accent-tint: var(--acc-tint);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --gutter: clamp(1rem, 0.75rem + 2vw, 2rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 {
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin: 0;
+}
+p { margin: 0; text-wrap: pretty; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-inline-size: 100%; }
+
+:where(a:any-link, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.wrap {
+  inline-size: min(76rem, 100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(7, 9, 15, 0.86);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: 4.5rem;
+  padding-block: 0.5rem;
+}
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.logo-text { display: flex; flex-direction: column; }
+.logo-text b { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; line-height: 1.1; }
+.logo-text small { font-size: 0.6875rem; color: var(--mut); letter-spacing: 0.04em; }
+.header-links {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-fill {
+  background: var(--accent-current);
+  color: #06080D;
+  font-weight: 700;
+}
+.btn-fill:hover { filter: brightness(1.08); }
+.btn-line {
+  background: rgba(17, 22, 37, 0.75);
+  border-color: var(--line-strong);
+  color: var(--fg);
+}
+.btn-line:hover { border-color: var(--accent-current); }
+
+/* Service Switcher Strip */
+.switcher-strip {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-2);
+  padding-block: 0.75rem;
+}
+.switcher-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-block: 0.15rem;
+}
+.switch-pill {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(17, 22, 37, 0.7);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--mut);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.switch-pill:hover { color: var(--fg); border-color: var(--line-strong); }
+.switch-pill.is-active {
+  color: var(--fg);
+  border-color: var(--accent-current);
+  background: var(--accent-tint);
+}
+
+/* Hero Section */
+.hero {
+  padding-block: clamp(2.5rem, 4vw, 4.5rem) clamp(2rem, 3vw, 3.25rem);
+  background: radial-gradient(60rem 28rem at 20% 0%, rgba(127, 178, 255, 0.11), transparent 70%);
+}
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--mut);
+  margin-block-end: 1.25rem;
+}
+.breadcrumb a:hover { color: var(--acc); }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.75rem, 3vw, 3rem);
+  align-items: center;
+}
+@media (min-width: 56rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-current);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  margin-block: 0.65rem 1rem;
+}
+
+.hero-summary {
+  font-size: 1.0625rem;
+  color: var(--soft);
+  max-inline-size: 38rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  margin-block-start: 1.75rem;
+}
+
+/* Showcase Visual Frame */
+.visual-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  overflow: hidden;
+  box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.75);
+}
+.visual-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+.visual-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--line);
+  background: rgba(7, 9, 15, 0.75);
+  font-size: 0.8125rem;
+  color: var(--mut);
+}
+.zoom-btn {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--soft);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.zoom-btn:hover { border-color: var(--accent-current); color: var(--fg); }
+
+/* Metrics Bar */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-block: 2rem 3rem;
+}
+.metric-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+.metric-box strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.5rem;
+  color: var(--accent-current);
+  margin-block: 0.35rem 0.25rem;
+}
+.metric-box span {
+  font-size: 0.85rem;
+  color: var(--mut);
+}
+
+/* Info Cards Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-block-end: 3rem;
+}
+@media (min-width: 48rem) {
+  .info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.info-card {
+  background: linear-gradient(180deg, rgba(23, 30, 51, 0.85), rgba(17, 22, 37, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 1rem + 1vw, 1.875rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.info-card h2 {
+  font-size: 1.25rem;
+}
+.bullet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.bullet-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  color: var(--soft);
+}
+.bullet-list svg { flex: none; margin-top: 0.2rem; }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.pill {
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 15, 0.6);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8125rem;
+  color: var(--soft);
+}
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.step-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(7, 9, 15, 0.55);
+}
+.step-badge {
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-tint);
+  color: var(--accent-current);
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  font-size: 0.875rem;
+}
+
+/* Bottom Contact Banner */
+.contact-banner {
+  background: linear-gradient(135deg, rgba(23, 30, 51, 0.95), rgba(12, 16, 27, 0.98));
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 1.2rem + 2vw, 2.75rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block-end: 4rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background: var(--bg-2);
+  padding-block: 1.75rem;
+  font-size: 0.875rem;
+  color: var(--mut);
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dialog.lightbox {
+  max-width: min(92vw, 72rem);
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  color: var(--fg);
+}
+dialog.lightbox::backdrop {
+  background: rgba(4, 6, 12, 0.84);
+  backdrop-filter: blur(6px);
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="site-logo" href="./index.html" aria-label="TechKilla home">
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="7" stroke="#7FB2FF" stroke-width="2"/>
+        <path d="M9 10h14M16 10v13" stroke="#7FB2FF" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">
+        <b>TechKilla</b>
+        <small>AI Automation &amp; Systems</small>
+      </span>
+    </a>
+
+    <div class="header-links">
+      <a class="btn btn-line" id="all-services-btn" href="./index.html#capabilities">All Services</a>
+      <a class="btn btn-fill" id="header-contact-btn" href="./index.html#contact">Contact Team</a>
+    </div>
+  </div>
+</header>
+
+<nav class="switcher-strip" aria-label="Switch Capability World">
+  <div class="wrap switcher-row" id="world-switcher">
+    <a class="switch-pill" data-slug="ai-automation" href="./service.html?service=ai-automation">01 · AI &amp; Automation</a>
+    <a class="switch-pill" data-slug="gaming-interactive" href="./service.html?service=gaming-interactive">02 · Gaming &amp; Interactive</a>
+    <a class="switch-pill" data-slug="data-analytics" href="./service.html?service=data-analytics">03 · Data Analytics (Snowflake · SQL · Excel)</a>
+    <a class="switch-pill" data-slug="it-call-support" href="./service.html?service=it-call-support">04 · IT &amp; 24/7 Call Support</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="breadcrumb">
+      <a id="bc-home" href="./index.html">Home</a>
+      <span>/</span>
+      <a id="bc-cap" href="./index.html#capabilities">Capabilities</a>
+      <span>/</span>
+      <span id="svc-breadcrumb">Service</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" id="svc-eyebrow">World</div>
+        <h1 id="svc-title">Service Title</h1>
+        <p class="hero-summary" id="svc-summary"></p>
+
+        <div class="cta-row">
+          <a class="btn btn-fill" id="hero-contact-btn" href="./index.html#contact">
+            <span id="hero-contact-label">Contact Team</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-line" id="lab-btn" href="./index.html#playground">Try Live AI Lab</a>
+        </div>
+      </div>
+
+      <figure class="visual-frame">
+        <img id="svc-image" src="assets/services/data-analytics.jpg" alt="TechKilla Service Visual Showcase" loading="eager">
+        <figcaption class="visual-caption">
+          <span id="svc-caption">Production architecture visual showcase</span>
+          <button type="button" class="zoom-btn" id="open-zoom">Expand visual</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="metrics-grid" id="svc-metrics" aria-label="Key Service Outcomes"></section>
+
+  <section class="info-grid">
+    <article class="info-card">
+      <div class="eyebrow">Scope &amp; Deliverables</div>
+      <h2>What we build &amp; operate for your team</h2>
+      <ul class="bullet-list" id="svc-deliverables"></ul>
+    </article>
+
+    <article class="info-card">
+      <div class="eyebrow">Technology &amp; Tooling</div>
+      <h2>Core platforms &amp; architecture stack</h2>
+      <p style="font-size: 0.9375rem; color: var(--soft);" id="svc-stack-desc"></p>
+      <ul class="pills" id="svc-pills"></ul>
+    </article>
+
+    <article class="info-card">
+      <div class="eyebrow">Workflows &amp; Use Cases</div>
+      <h2>Where teams deploy this immediately</h2>
+      <ul class="bullet-list" id="svc-usecases"></ul>
+    </article>
+
+    <article class="info-card">
+      <div class="eyebrow">SKILA Rollout Model</div>
+      <h2>How we take it live cleanly</h2>
+      <div class="step-list" id="svc-steps"></div>
+    </article>
+  </section>
+
+  <section class="contact-banner">
+    <div style="max-inline-size: 38rem;">
+      <div class="eyebrow" id="banner-eyebrow">Ready to start</div>
+      <h2 id="banner-title" style="font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); margin-block: 0.4rem 0.65rem;">
+        Launch your system with TechKilla
+      </h2>
+      <p id="banner-desc" style="color: var(--soft); font-size: 0.975rem;">
+        Tap the Contact button to pre-fill your project scope in our inquiry form, and our engineering team will reply within 24 hours.
+      </p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a class="btn btn-fill" id="bottom-contact-btn" href="./index.html#contact">Contact Team Now →</a>
+      <a class="btn btn-line" href="mailto:contact@techkilla.com">Email Directly</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© 2026 TechKilla. All rights reserved.</span>
+    <a id="footer-home-link" href="./index.html" style="color: var(--acc); font-weight: 600;">← Return to TechKilla Home</a>
+  </div>
+</footer>
+
+<dialog class="lightbox" id="zoom-dialog" aria-label="Service visual preview">
+  <div style="display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; border-bottom:1px solid var(--line);">
+    <strong id="zoom-title" style="font-size:0.95rem;">Architecture Preview</strong>
+    <button type="button" class="zoom-btn" id="close-zoom">Close</button>
+  </div>
+  <img id="zoom-img" src="" alt="Expanded service showcase visual" style="width:100%; height:auto;">
+</dialog>
+
+<script>
+(function () {
+  var basePrefix = window.location.pathname.indexOf('/services/') !== -1 ? '../' : './';
+
+  var SERVICES = {
+    'ai-automation': {
+      eyebrow: 'World 01 · Systems',
+      title: 'AI & Autonomous Workflow Automation',
+      breadcrumb: 'AI & Automation',
+      accent: 'var(--acc)',
+      accentTint: 'var(--acc-tint)',
+      focusValue: 'Too much manual work',
+      ctaLabel: 'Scope an AI System',
+      image: basePrefix + 'assets/services/ai-automation.jpg',
+      caption: 'Autonomous agent core, API pipelines, document triage & live webhook mesh',
+      summary: 'Replace brittle manual spreadsheets and copy-paste workflows with autonomous AI agents, self-healing API pipelines, and custom operator consoles engineered for production scale.',
+      metrics: [
+        { label: 'Manual Work Cut', value: 'Up to 84%', sub: 'Across intake, triage & ERP sync' },
+        { label: 'Target SLA', value: '< 90 sec', sub: 'Automated routing & webhook dispatch' },
+        { label: 'Rollout Timeline', value: '4–6 Weeks', sub: 'From discovery to monitored production' }
+      ],
+      deliverables: [
+        'Autonomous LLM agents for support triage, lead scoring, and invoice/document extraction.',
+        'Reliable Node.js, FastAPI, and n8n webhook pipelines bridging CRM, billing, and ERP.',
+        'Custom internal admin portals, RBAC controls, and audit logs with zero vendor lock-in.',
+        'Real-time observability hooks, retry queues with Redis, and alert routing.'
+      ],
+      stackDesc: 'Engineered with container-first Node.js 22, Python FastAPI, PostgreSQL, Redis queues, and structured telemetry so every automated decision stays observable.',
+      pills: ['Node.js 22', 'LangGraph Agents', 'n8n Pipelines', 'PostgreSQL', 'Redis Streams', 'OpenAI & Gemini', 'Docker & K3s'],
+      useCases: [
+        'Automated lead intake -> enrichment -> priority scoring -> instant Slack/CRM dispatch.',
+        'PDF invoice & manifest parsing directly into inventory and accounting databases.',
+        '24/7 AI ticket pre-triage & draft response workflows with human-in-the-loop approval.'
+      ],
+      steps: [
+        { code: 'S', title: 'Scope Manual Bottlenecks', desc: 'Map every repetitive handoff, spreadsheet step, and system boundary.' },
+        { code: 'K', title: 'Knit API & Webhook Mesh', desc: 'Connect CRMs, databases, and messaging hooks with idempotent queues.' },
+        { code: 'I', title: 'Implement & Guardrail Agents', desc: 'Ship deterministic validators, structured logs, and fallback paths.' },
+        { code: 'L', title: 'Launch & Accelerate ROI', desc: 'Deploy zero-downtime containers and tune prompts from live telemetry.' }
+      ]
+    },
+    'gaming-interactive': {
+      eyebrow: 'World 02 · Experiences',
+      title: 'Gaming & High-Concurrency Interactive Products',
+      breadcrumb: 'Gaming & Interactive',
+      accent: 'var(--teal)',
+      accentTint: 'var(--teal-tint)',
+      focusValue: 'Product needs more engagement',
+      ctaLabel: 'Build an Interactive Experience',
+      image: basePrefix + 'assets/services/gaming-interactive.jpg',
+      caption: 'Real-time isometric playfields, live leaderboards, streaks & WebSocket telemetry',
+      summary: 'High-frame-rate browser and mobile experiences engineered with real-time WebSocket leaderboards, retention streak loops, and interactive launch showcases.',
+      metrics: [
+        { label: 'Frame Target', value: '60 FPS', sub: 'Smooth WebGL & HTML5 Canvas rendering' },
+        { label: 'Realtime Sync', value: '< 50 ms', sub: 'WebSocket + Redis Sorted Set leaderboards' },
+        { label: 'Retention Mechanics', value: '+40% DAU', sub: 'Streaks, challenges & reward loops' }
+      ],
+      deliverables: [
+        'Smooth 2D/3D browser & mobile games designed for instant load and low latency.',
+        'Live global & cohort leaderboards backed by Redis and anti-cheat validation.',
+        'Daily streak mechanics, milestone badges, and gamified brand activations.',
+        'Interactive 3D/canvas product walkthroughs that convert visitors faster than static slides.'
+      ],
+      stackDesc: 'Built on WebGL/HTML5 Canvas, React/Next.js UI overlays, Node.js WebSocket clusters, and Redis Sorted Sets for crisp concurrency under traffic spikes.',
+      pills: ['WebGL & Canvas', 'WebSockets', 'Redis Leaderboards', 'PlayCore Loops', 'React / TypeScript', 'Mobile Responsive'],
+      useCases: [
+        'Branded interactive launch campaigns with instant leaderboard rewards.',
+        'EdTech / FinTech gamified onboarding flows boosting daily user streaks.',
+        'Multiplayer casual mini-games embedded inside web and mobile apps.'
+      ],
+      steps: [
+        { code: 'S', title: 'Core Loop Blueprint', desc: 'Design game mechanics, scoring balance, and retention triggers.' },
+        { code: 'K', title: 'Real-Time State Sync', desc: 'Connect WebSocket channels, Redis rankings, and player state storage.' },
+        { code: 'I', title: 'Polish Visuals & Audio UX', desc: 'Optimize asset compression, touch controls, and 60 FPS animation.' },
+        { code: 'L', title: 'Load Test & Ship', desc: 'Simulate peak concurrent players and monitor live telemetry.' }
+      ]
+    },
+    'data-analytics': {
+      eyebrow: 'World 03 · Data & Analytics',
+      title: 'Data Analytics, Snowflake, SQL & Excel BI',
+      breadcrumb: 'Data Analytics',
+      accent: 'var(--amber)',
+      accentTint: 'var(--amber-tint)',
+      focusValue: 'Data Analytics, Snowflake & Excel BI',
+      ctaLabel: 'Contact for Data Analytics',
+      image: basePrefix + 'assets/services/data-analytics.jpg',
+      caption: 'Snowflake warehouse -> SQL transformations -> Automated Excel & Executive KPI BI',
+      summary: 'Turn scattered CSVs, ERP exports, and slow spreadsheets into a clean Snowflake warehouse, tuned SQL models, automated Excel workbooks, and live executive BI dashboards.',
+      metrics: [
+        { label: 'Cloud Warehouse', value: 'Snowflake', sub: 'Cost-governed schemas & Snowpipe ingest' },
+        { label: 'Query & ETL Speed', value: '10x Faster', sub: 'Indexed SQL models & automated refreshes' },
+        { label: 'Reporting Automation', value: 'Zero Copy-Paste', sub: 'Excel Power Query, VBA & Power BI sync' }
+      ],
+      deliverables: [
+        'Snowflake cloud warehouse architecture: role-based access, virtual warehouse sizing, Snowpipe & cost guardrails.',
+        'Production SQL data modeling: clean dimensional schemas, complex CTEs/window queries, stored procedures & query optimization.',
+        'Automated Microsoft Excel workbooks: Power Query (M), VBA macros, dynamic financial/inventory trackers & zero-error reconciliation.',
+        'Executive KPI dashboards (Power BI / Looker Studio / Tableau) tracking revenue, cohort retention, margins & ops SLAs.'
+      ],
+      stackDesc: 'Combines Snowflake cloud warehousing and modular SQL/dbt pipelines with automated Excel workflows so finance, ops, and leadership always share one trusted source of truth.',
+      pills: ['Snowflake', 'SQL & dbt Models', 'Excel & VBA Macros', 'Power Query (M)', 'Power BI / Tableau', 'Python ETL', 'Automated KPIs'],
+      useCases: [
+        'Consolidating multi-store sales, GST/finance, and ERP tables into Snowflake + SQL views.',
+        'Replacing 8-hour weekly manual Excel VLOOKUP merges with one-click Power Query & VBA refresh.',
+        'Building automated daily executive profit, pipeline, and inventory threshold alerts.'
+      ],
+      steps: [
+        { code: 'S', title: 'Data & Spreadsheet Audit', desc: 'Inventory data sources, broken formulas, and reporting SLAs.' },
+        { code: 'K', title: 'Snowflake & SQL Pipeline', desc: 'Set up clean Snowflake staging tables, SQL transforms, and scheduled loads.' },
+        { code: 'I', title: 'Automate Excel & BI Layer', desc: 'Connect live SQL views directly into automated Excel models and BI dashboards.' },
+        { code: 'L', title: 'Governance & Handover', desc: 'Add credit monitors, validation checks, and team documentation.' }
+      ]
+    },
+    'it-call-support': {
+      eyebrow: 'World 04 · Managed Operations',
+      title: 'IT Support & 24/7 Call Center Operations',
+      breadcrumb: 'IT & Call Support',
+      accent: 'var(--violet)',
+      accentTint: 'var(--violet-tint)',
+      focusValue: 'IT Support & 24/7 Call Operations',
+      ctaLabel: 'Contact for IT & Call Support',
+      image: basePrefix + 'assets/services/it-call-support.jpg',
+      caption: '24/7 omnichannel voice call desk, L1-L3 IT helpdesk, SLA routing & server telemetry',
+      summary: 'Dedicated 24/7 inbound and outbound call support backed by L1–L3 managed IT helpdesk engineers, automated SLA ticketing, cloud monitoring, and CRM voice integration.',
+      metrics: [
+        { label: 'Coverage Window', value: '24 / 7 / 365', sub: 'Multi-shift voice & ticket response desk' },
+        { label: 'First Response SLA', value: '< 3 Min', sub: 'Priority routing for critical incidents' },
+        { label: 'Support Tiers', value: 'L1 · L2 · L3', sub: 'Customer call center + IT systems ops' }
+      ],
+      deliverables: [
+        '24/7 Inbound & Outbound Call Support: trained voice agents for customer care, onboarding, appointment/order follow-ups & escalations.',
+        'L1–L3 Managed IT Helpdesk: user workstation support, VPN/network troubleshooting, Microsoft 365 & Google Workspace administration.',
+        'VoIP / Cloud PBX & CRM Sync: intelligent IVR menus, call recording, auto-logged tickets in CRM/Chatwoot/Jira & QA scoring.',
+        'Infrastructure & Endpoint Monitoring: proactive uptime alerts, access provisioning, patch runbooks & monthly SLA executive reports.'
+      ],
+      stackDesc: 'Integrates Cloud PBX/VoIP telephony, omnichannel ticketing, and live server observability into structured playbooks with verified L1–L3 escalation paths.',
+      pills: ['24/7 Inbound Calls', 'Outbound Campaigns', 'L1–L3 IT Helpdesk', 'Cloud PBX / VoIP', 'SLA Ticketing & CRM', 'M365 & Google Admin', 'NOC Monitoring'],
+      useCases: [
+        'Launching a responsive 24/7 customer voice & WhatsApp/email helpdesk with full CRM logs.',
+        'Managing onboarding, laptop/VPN access, and day-to-day IT tickets for growing remote teams.',
+        'Connecting live call escalations directly to engineering L2/L3 incident pipelines.'
+      ],
+      steps: [
+        { code: 'S', title: 'Support Volume & SLA Scope', desc: 'Define call hours, languages, IVR call trees, and L1-L3 escalation matrix.' },
+        { code: 'K', title: 'Integrate PBX & Ticketing', desc: 'Wire VoIP numbers, CRM ticket sync, and workstation/cloud monitoring tools.' },
+        { code: 'I', title: 'Onboard Scripts & Runbooks', desc: 'Train dedicated support pods on product FAQs, IT checklists, and QA rubrics.' },
+        { code: 'L', title: 'Go Live 24/7 with QA', desc: 'Monitor live call wait times, CSAT scores, and weekly SLA dashboards.' }
+      ]
+    }
+  };
+
+  function resolveSlug() {
+    var parts = window.location.pathname.split('/').filter(Boolean);
+    var last = parts[parts.length - 1] || '';
+    if (SERVICES[last]) return last;
+    var q = new URLSearchParams(window.location.search).get('service');
+    if (q && SERVICES[q]) return q;
+    return 'data-analytics';
+  }
+
+  var slug = resolveSlug();
+  var svc = SERVICES[slug];
+
+  document.title = svc.title + ' | TechKilla';
+  document.documentElement.style.setProperty('--accent-current', svc.accent);
+  document.documentElement.style.setProperty('--accent-tint', svc.accentTint);
+
+  document.querySelectorAll('#world-switcher .switch-pill').forEach(function (el) {
+    var pillSlug = el.getAttribute('data-slug');
+    el.href = basePrefix + 'service.html?service=' + pillSlug;
+    if (pillSlug === slug) {
+      el.classList.add('is-active');
+      el.setAttribute('aria-current', 'page');
+    }
+  });
+
+  document.querySelector('.site-logo').href = basePrefix + 'index.html';
+  document.getElementById('all-services-btn').href = basePrefix + 'index.html#capabilities';
+  document.getElementById('bc-home').href = basePrefix + 'index.html';
+  document.getElementById('bc-cap').href = basePrefix + 'index.html#capabilities';
+  document.getElementById('lab-btn').href = basePrefix + 'index.html#playground';
+  document.getElementById('footer-home-link').href = basePrefix + 'index.html';
+
+  document.getElementById('svc-breadcrumb').textContent = svc.breadcrumb;
+  document.getElementById('svc-eyebrow').textContent = svc.eyebrow;
+  document.getElementById('svc-title').textContent = svc.title;
+  document.getElementById('svc-summary').textContent = svc.summary;
+
+  var imgEl = document.getElementById('svc-image');
+  imgEl.src = svc.image;
+  imgEl.alt = svc.title + ' visual architecture showcase';
+  document.getElementById('svc-caption').textContent = svc.caption;
+
+  var contactHref = basePrefix + 'index.html?focus=' + encodeURIComponent(svc.focusValue) + '#contact';
+  document.getElementById('header-contact-btn').href = contactHref;
+  document.getElementById('hero-contact-btn').href = contactHref;
+  document.getElementById('hero-contact-label').textContent = svc.ctaLabel;
+  document.getElementById('bottom-contact-btn').href = contactHref;
+  document.getElementById('bottom-contact-btn').textContent = svc.ctaLabel + ' →';
+  document.getElementById('banner-title').textContent = 'Ready to launch ' + svc.breadcrumb + '?';
+
+  var metricsEl = document.getElementById('svc-metrics');
+  svc.metrics.forEach(function (m) {
+    var div = document.createElement('div');
+    div.className = 'metric-box';
+    div.innerHTML = '<div class="eyebrow" style="font-size:0.7rem;">' + m.label + '</div><strong>' + m.value + '</strong><span>' + m.sub + '</span>';
+    metricsEl.appendChild(div);
+  });
+
+  function renderBullets(elId, list) {
+    var ul = document.getElementById(elId);
+    list.forEach(function (item) {
+      var li = document.createElement('li');
+      li.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="' + svc.accent + '" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 3.5 3.5L15 7"/></svg><span></span>';
+      li.querySelector('span').textContent = item;
+      ul.appendChild(li);
+    });
+  }
+
+  renderBullets('svc-deliverables', svc.deliverables);
+  renderBullets('svc-usecases', svc.useCases);
+
+  document.getElementById('svc-stack-desc').textContent = svc.stackDesc;
+  var pillsEl = document.getElementById('svc-pills');
+  svc.pills.forEach(function (p) {
+    var li = document.createElement('li');
+    li.className = 'pill';
+    li.textContent = p;
+    pillsEl.appendChild(li);
+  });
+
+  var stepsEl = document.getElementById('svc-steps');
+  svc.steps.forEach(function (st) {
+    var row = document.createElement('div');
+    row.className = 'step-row';
+    row.innerHTML = '<span class="step-badge">' + st.code + '</span><div><strong style="display:block;font-size:0.95rem;"></strong><p style="font-size:0.85rem;color:var(--mut);"></p></div>';
+    row.querySelector('strong').textContent = st.title;
+    row.querySelector('p').textContent = st.desc;
+    stepsEl.appendChild(row);
+  });
+
+  var zoomDlg = document.getElementById('zoom-dialog');
+  var zoomImg = document.getElementById('zoom-img');
+  var zoomTitle = document.getElementById('zoom-title');
+  function openLightbox() {
+    zoomImg.src = svc.image;
+    zoomTitle.textContent = svc.title;
+    zoomDlg.showModal();
+  }
+  imgEl.addEventListener('click', openLightbox);
+  document.getElementById('open-zoom').addEventListener('click', openLightbox);
+  document.getElementById('close-zoom').addEventListener('click', function () { zoomDlg.close(); });
+  zoomDlg.addEventListener('click', function (e) { if (e.target === zoomDlg) zoomDlg.close(); });
+})();
+</script>
+</body>
+</html>

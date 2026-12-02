@@ -25,6 +25,8 @@ function calculateLeadScore(inquiry) {
     'Systems don\'t communicate': 25,
     'Need to build a product': 25,
     'Product needs more engagement': 20,
+    'Data Analytics, Snowflake & Excel BI': 25,
+    'IT Support & 24/7 Call Operations': 25,
   };
   const pScore = problemScores[inquiry.problem] || 15;
   score += pScore;

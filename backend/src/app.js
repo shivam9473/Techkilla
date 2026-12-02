@@ -72,15 +72,47 @@ app.use('/api/v1/automation', automationRoutes);
 app.use('/api/v1/newsletter', newsletterRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
-// Serve Landing Page safely (works both locally from repo root and inside Docker container)
+// Serve Landing Page, Service Pages & Assets safely (works locally and inside Docker)
 const indexCandidates = [
   path.resolve(__dirname, '../public/index.html'),
   path.resolve(__dirname, '../../index.html'),
 ];
 const landingPagePath = indexCandidates.find((p) => fs.existsSync(p)) || indexCandidates[1];
 
+const servicePageCandidates = [
+  path.resolve(__dirname, '../public/service.html'),
+  path.resolve(__dirname, '../../service.html'),
+];
+const servicePagePath = servicePageCandidates.find((p) => fs.existsSync(p)) || servicePageCandidates[1];
+
+const assetsCandidates = [
+  path.resolve(__dirname, '../public/assets'),
+  path.resolve(__dirname, '../../assets'),
+];
+const assetsPath = assetsCandidates.find((p) => fs.existsSync(p)) || assetsCandidates[1];
+
+app.use('/assets', express.static(assetsPath, { maxAge: '7d' }));
+
 app.get(['/', '/index.html'], (req, res) => {
   res.sendFile(landingPagePath);
+});
+
+app.get(['/service', '/service.html'], (req, res) => {
+  res.sendFile(servicePagePath);
+});
+
+const VALID_SERVICE_SLUGS = new Set([
+  'ai-automation',
+  'gaming-interactive',
+  'data-analytics',
+  'it-call-support',
+]);
+
+app.get('/services/:slug', (req, res, next) => {
+  if (!VALID_SERVICE_SLUGS.has(req.params.slug)) {
+    return next();
+  }
+  return res.sendFile(servicePagePath);
 });
 
 // Explicitly protect backend files, sensitive configs, and data directories

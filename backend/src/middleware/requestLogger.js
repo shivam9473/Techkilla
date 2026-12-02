@@ -1,4 +1,5 @@
 const { v4: uuidv4 } = require('uuid');
+const { logEvent } = require('../utils/logger');
 
 function requestLogger(req, res, next) {
   const requestId = req.headers['x-request-id'] || uuidv4();
@@ -8,12 +9,19 @@ function requestLogger(req, res, next) {
   const start = Date.now();
   res.on('finish', () => {
     const duration = Date.now() - start;
-    const logLine = `[${new Date().toISOString()}] [${req.method}] ${req.originalUrl} - ${res.statusCode} (${duration}ms) [ReqID: ${requestId}]`;
-    if (res.statusCode >= 400) {
-      console.warn(logLine);
-    } else {
-      console.log(logLine);
-    }
+    const level = res.statusCode >= 500 ? 'ERROR' : res.statusCode >= 400 ? 'WARNING' : 'INFO';
+    logEvent({
+      level,
+      traceId: requestId,
+      step: 'http_request',
+      latencyMs: duration,
+      meta: {
+        method: req.method,
+        path: req.originalUrl,
+        status: res.statusCode,
+      },
+      message: `[${req.method}] ${req.originalUrl} -> ${res.statusCode}`,
+    });
   });
 
   next();

@@ -50,6 +50,18 @@ function generateDeterministicScope({ clientName, email, companyName, domain, pr
     stack = ['React / WebGL Canvas', 'WebSockets', 'Redis Leaderboard', 'Node.js Microservices', 'TailwindCSS'];
     estimatedWeeks = 6;
     savingsHours = 80;
+  } else if (problem === 'Data Analytics, Snowflake & Excel BI') {
+    architecture = 'Snowflake Cloud Warehouse, SQL Modeling & Automated Excel / BI Pipeline';
+    stack = ['Snowflake', 'dbt / SQL', 'Excel Power Query & VBA', 'Python ETL', 'Power BI / Looker', 'Airflow / n8n'];
+    estimatedWeeks = 5;
+    savingsHours = 140;
+    roi = '400% reporting speed gain';
+  } else if (problem === 'IT Support & 24/7 Call Operations') {
+    architecture = 'Omnichannel Call Support Desk, L1–L3 IT Helpdesk & Automated SLA Routing';
+    stack = ['Cloud PBX / VoIP', 'ITSM Ticketing & SLA Engine', 'CRM Sync API', 'Monitoring Alerts', 'Runbook Automation'];
+    estimatedWeeks = 3;
+    savingsHours = 180;
+    roi = '65% faster first-response SLA';
   }
 
   const skilaRoadmap = [
