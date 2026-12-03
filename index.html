@@ -2124,7 +2124,7 @@ dialog.info-dialog::backdrop {
       </div>
 
       <div class="grid-2">
-        <article class="card card-world">
+        <article class="card card-world" data-service-href="./service.html?service=ai-automation">
           <span class="icon-chip" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
           </span>
@@ -2143,12 +2143,12 @@ dialog.info-dialog::backdrop {
             <li class="pill">Custom Software</li>
           </ul>
           <div class="card-actions">
-            <a class="card-link" href="#contact" data-prefill-problem="Too much manual work">Scope an AI system <span aria-hidden="true">→</span></a>
-            <a class="card-detail-pill" href="./service.html?service=ai-automation">Details &amp; visual</a>
+            <a class="card-link" href="./service.html?service=ai-automation">Explore AI &amp; Automation <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="#contact" data-prefill-problem="Too much manual work">Quick Contact</a>
           </div>
         </article>
 
-        <article class="card card-world">
+        <article class="card card-world" data-service-href="./service.html?service=gaming-interactive">
           <span class="icon-chip teal" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </span>
@@ -2167,12 +2167,12 @@ dialog.info-dialog::backdrop {
             <li class="pill">Real-Time UI</li>
           </ul>
           <div class="card-actions">
-            <a class="card-link" style="color: var(--teal);" href="#contact" data-prefill-problem="Product needs more engagement">Build an interactive experience <span aria-hidden="true">→</span></a>
-            <a class="card-detail-pill" href="./service.html?service=gaming-interactive">Details &amp; visual</a>
+            <a class="card-link" style="color: var(--teal);" href="./service.html?service=gaming-interactive">Explore Gaming &amp; Interactive <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="#contact" data-prefill-problem="Product needs more engagement">Quick Contact</a>
           </div>
         </article>
 
-        <article class="card card-world">
+        <article class="card card-world" data-service-href="./service.html?service=data-analytics">
           <span class="icon-chip amber" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 16v-4m5 4V8m5 8v-6"/></svg>
           </span>
@@ -2191,12 +2191,12 @@ dialog.info-dialog::backdrop {
             <li class="pill">BI Dashboards</li>
           </ul>
           <div class="card-actions">
-            <a class="card-link" style="color: var(--warn);" href="#contact" data-prefill-problem="Data Analytics, Snowflake &amp; Excel BI">Scope data analytics <span aria-hidden="true">→</span></a>
-            <a class="card-detail-pill" href="./service.html?service=data-analytics">Details &amp; visual</a>
+            <a class="card-link" style="color: var(--warn);" href="./service.html?service=data-analytics">Explore Data Analytics <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="#contact" data-prefill-problem="Data Analytics, Snowflake &amp; Excel BI">Quick Contact</a>
           </div>
         </article>
 
-        <article class="card card-world">
+        <article class="card card-world" data-service-href="./service.html?service=it-call-support">
           <span class="icon-chip violet" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18v-6a9 9 0 0 1 18 0v6"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
           </span>
@@ -2215,8 +2215,8 @@ dialog.info-dialog::backdrop {
             <li class="pill">Voice &amp; CRM Desk</li>
           </ul>
           <div class="card-actions">
-            <a class="card-link" style="color: var(--violet);" href="#contact" data-prefill-problem="IT Support &amp; 24/7 Call Operations">Book IT &amp; call support <span aria-hidden="true">→</span></a>
-            <a class="card-detail-pill" href="./service.html?service=it-call-support">Details &amp; visual</a>
+            <a class="card-link" style="color: var(--violet);" href="./service.html?service=it-call-support">Explore IT &amp; Call Support <span aria-hidden="true">→</span></a>
+            <a class="card-detail-pill" href="#contact" data-prefill-problem="IT Support &amp; 24/7 Call Operations">Quick Contact</a>
           </div>
         </article>
       </div>
@@ -2921,6 +2921,14 @@ if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
   document.querySelectorAll('[data-prefill-problem]').forEach(function (el) {
     el.addEventListener('click', function () {
       applyContactFocus(el.getAttribute('data-prefill-problem'));
+    });
+  });
+
+  document.querySelectorAll('.card-world[data-service-href]').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      var href = card.getAttribute('data-service-href');
+      if (href) window.location.href = href;
     });
   });
 
