@@ -1,0 +1,21 @@
+# Teck4Solutions
+
+> Teck4Solutions is an AI Automation, Interactive Systems, Gaming, Data Engineering, and Cloud Solutions agency.
+
+## Core Services
+- **AI Automation & Workflows:** Autonomous AI agents, ticket triage, CRM/ERP sync, and WhatsApp/Telegram bots.
+- **Web & Cloud Engineering:** Custom web applications, scalable AWS/OCI infrastructure, and CI/CD pipelines.
+- **Data Engineering & BI:** Real-time data pipelines, Excel/Sheets live sync, and analytics dashboards.
+- **Gaming & Interactive Systems:** Custom gaming experiences and interactive web applications.
+
+## Delivery Framework (SCALE)
+1. **Scope** (Week 1)
+2. **Connect** (Weeks 2-3)
+3. **Automate** (Weeks 4-5)
+4. **Launch** (Week 6)
+5. **Evolve** (Ongoing)
+
+## Links & Contact
+- Website: https://www.teck4solutions.com/
+- Services: https://www.teck4solutions.com/service.html
+- Email: support@teck4solution.com
