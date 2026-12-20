@@ -1142,7 +1142,7 @@ img, svg {
   place-items: center;
 }
 
-/* ── Method Section (Interactive SKILA Step Tabs) ── */
+/* ── Method Section (Interactive SCALE Step Tabs) ── */
 .skila-step-bar {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1691,7 +1691,7 @@ dialog.info-dialog::backdrop {
 
       <ul id="site-menu" class="site-menu" popover="auto">
         <li><a href="#playground">Live Lab</a></li>
-        <li><a href="#method">SKILA Method</a></li>
+        <li><a href="#method">SCALE Method</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#work">Work</a></li>
         <li><a href="#faq">FAQ</a></li>
@@ -1877,12 +1877,12 @@ dialog.info-dialog::backdrop {
       <div class="section-head centered">
         <div class="eyebrow">Live Interactive Lab</div>
         <h2>Test Teck4Solutions's automation engines live.</h2>
-        <p>Don't just read slides. Generate a real 5-phase SKILA architecture scope or run a live AI ticket triage simulation right here.</p>
+        <p>Don't just read slides. Generate a real 5-phase SCALE architecture scope or run a live AI ticket triage simulation right here.</p>
       </div>
 
       <div class="playground-shell">
         <div class="tablist" focusgroup="tablist nomemory" aria-label="Interactive lab tools">
-          <button type="button" class="tab-btn" id="pg-tab-scoper" role="tab" aria-selected="true" focusgroupstart>AI SKILA Project Scoper</button>
+          <button type="button" class="tab-btn" id="pg-tab-scoper" role="tab" aria-selected="true" focusgroupstart>AI SCALE Project Scoper</button>
           <button type="button" class="tab-btn" id="pg-tab-triage" role="tab" aria-selected="false">AI Ticket &amp; Doc Triage Simulator</button>
         </div>
 
@@ -1924,7 +1924,7 @@ dialog.info-dialog::backdrop {
                   </div>
 
                   <div class="cta-group">
-                    <button type="button" class="btn btn-fill" id="run-scoper-btn">Generate Live SKILA Blueprint</button>
+                    <button type="button" class="btn btn-fill" id="run-scoper-btn">Generate Live SCALE Blueprint</button>
                   </div>
                 </div>
 
@@ -2006,17 +2006,17 @@ dialog.info-dialog::backdrop {
     </div>
   </section>
 
-  <!-- INTERACTIVE SKILA METHODOLOGY (5-TAB EXPLORER) -->
+  <!-- INTERACTIVE SCALE METHODOLOGY (5-TAB EXPLORER) -->
   <section id="method" class="section section-alt">
     <div class="wrap section-inner">
       <div class="section-head">
-        <div class="eyebrow">SKILA Delivery Framework</div>
+        <div class="eyebrow">SCALE Delivery Framework</div>
         <h2>Five focused phases. Zero guesswork.</h2>
         <p>Explore each stage of how we move from tangled spreadsheets to reliable production infrastructure.</p>
       </div>
 
       <div>
-        <div class="tablist skila-step-bar" focusgroup="tablist nomemory" aria-label="SKILA delivery phases">
+        <div class="tablist skila-step-bar" focusgroup="tablist nomemory" aria-label="SCALE delivery phases">
           <button type="button" class="tab-btn skila-tab" id="skila-s" role="tab" aria-selected="true" focusgroupstart>
             <strong>S</strong><span>Scope · Wk 1</span>
           </button>
@@ -2313,7 +2313,7 @@ dialog.info-dialog::backdrop {
       <div class="faq-list" id="faq-accordion">
         <details class="faq-item" open>
           <summary>How fast can Teck4Solutions ship our first live automation?</summary>
-          <div class="faq-answer">Most core workflow integrations and AI triage agents reach staging within 2 to 3 weeks under our SKILA framework, with full production rollout and team handoff by week 6.</div>
+          <div class="faq-answer">Most core workflow integrations and AI triage agents reach staging within 2 to 3 weeks under our SCALE framework, with full production rollout and team handoff by week 6.</div>
         </details>
         <details class="faq-item">
           <summary>Do you replace our existing CRM, ERP, or databases?</summary>
@@ -2342,7 +2342,7 @@ dialog.info-dialog::backdrop {
         <ol style="list-style: none; display: flex; flex-direction: column; gap: 0.875rem; padding-block-start: 0.5rem;">
           <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">01</span><span style="color: var(--soft);">We review your workflow &amp; score priority within 24 hours.</span></li>
           <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">02</span><span style="color: var(--soft);">We run a focused 20-minute technical discovery call.</span></li>
-          <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">03</span><span style="color: var(--soft);">You get a clear SKILA scope, timeline, and build roadmap.</span></li>
+          <li style="display: flex; gap: 0.875rem;"><span class="eyebrow">03</span><span style="color: var(--soft);">You get a clear SCALE scope, timeline, and build roadmap.</span></li>
         </ol>
 
         <p style="font-size: 0.875rem; color: var(--mut);">
@@ -2428,7 +2428,7 @@ dialog.info-dialog::backdrop {
     <div class="footer-col">
       <h3>Explore</h3>
       <a href="#playground">Interactive Lab</a>
-      <a href="#method">SKILA Method</a>
+      <a href="#method">SCALE Method</a>
       <a href="#work">Case Study</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -2473,7 +2473,7 @@ dialog.info-dialog::backdrop {
     <button type="button" class="btn btn-line btn-sm" data-close-dialog>Close</button>
   </div>
   <div class="dialog-body">
-    <p>Content and interactive simulations on this site demonstrate Teck4Solutions's engineering capabilities and SKILA delivery methodology.</p>
+    <p>Content and interactive simulations on this site demonstrate Teck4Solutions's engineering capabilities and SCALE delivery methodology.</p>
     <p>Project timelines, deliverables, and service-level terms are governed by signed Statements of Work agreed upon following discovery.</p>
   </div>
 </dialog>
@@ -2753,7 +2753,7 @@ if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
       renderScope(buildLocalFallbackScope(company, domain, problem));
     } finally {
       runScoperBtn.disabled = false;
-      runScoperBtn.textContent = 'Generate Live SKILA Blueprint';
+      runScoperBtn.textContent = 'Generate Live SCALE Blueprint';
     }
   }
 
