@@ -1,0 +1,8 @@
+/* TEAM */
+Company: Teck4Solutions
+Location: Lucknow, Uttar Pradesh, India
+Contact: support@teck4solution.com
+
+/* SITE */
+Standards: HTML5, CSS3, JSON-LD, llms.txt
+Hosting: AWS EC2 + Nginx + Let's Encrypt
