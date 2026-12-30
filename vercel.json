@@ -1,4 +1,10 @@
 {
-  "buildCommand": "",
-  "outputDirectory": "."
+  "version": 2,
+  "builds": [
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
+    { "src": "*.txt", "use": "@vercel/static" },
+    { "src": "*.xml", "use": "@vercel/static" },
+    { "src": "site.webmanifest", "use": "@vercel/static" }
+  ]
 }
